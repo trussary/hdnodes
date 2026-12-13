@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+.next/
+out/
+build/
+dist/
+
+# Team-lead runtime artifacts
+.team-lead/*/artifacts/
+
+# Local env files
+.env
+.env*.local
+
+# OS / Misc
+.DS_Store
+*.pem
+*.log
+*.tsbuildinfo
+.vercel
+.turbo
