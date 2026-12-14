@@ -101,7 +101,11 @@ export function CtaFooter() {
         className="py-8 sm:py-12 bg-white"
       >
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-          <div className="relative overflow-hidden rounded-[28px] bg-gradient-to-b from-[#2a2837] via-[#15141c] to-[#100f15] hdn-grid-overlay-dark py-16 sm:py-22 px-6 text-center text-white shadow-[0_28px_60px_-20px_rgba(21,23,28,0.45)] border border-white/[0.08]">
+          <div
+            data-testid="final-cta-banner"
+            style={{ backgroundColor: "#13121a" }}
+            className="relative overflow-hidden rounded-[28px] hdn-obsidian-cta bg-[#13121a] py-16 sm:py-22 px-6 text-center text-white shadow-[0_28px_60px_-20px_rgba(21,23,28,0.45)] border border-white/[0.08]"
+          >
             {/* Top specular rim highlight */}
             <div
               aria-hidden="true"

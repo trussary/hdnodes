@@ -10,7 +10,12 @@ function SiteHarness({ children }: { children: React.ReactNode }) {
   const { locale, toggleLocale, inquiryOpen, inquiryTopic } = useSite();
   return (
     <div>
-      <div data-testid="site-state" data-locale={locale} data-open={String(inquiryOpen)} data-topic={inquiryTopic} />
+      <div
+        data-testid="site-state"
+        data-locale={locale}
+        data-open={String(inquiryOpen)}
+        data-topic={inquiryTopic}
+      />
       <button type="button" data-testid="toggle-locale" onClick={toggleLocale}>
         Toggle Locale
       </button>
@@ -57,7 +62,7 @@ describe("Track T4 · DeviceSatellites, ProcessFounders & CtaFooter", () => {
     cleanup();
   });
 
-  it("renders DeviceSatellites mobile mockup, 3D bar chart, Live Systems, and switches VI ↔ EN", () => {
+  it("renders localized Vietnamese phone preview labels in vi and English phone labels in en", () => {
     render(
       <SiteProvider initialLocale="vi">
         <SiteHarness>
@@ -66,20 +71,22 @@ describe("Track T4 · DeviceSatellites, ProcessFounders & CtaFooter", () => {
       </SiteProvider>
     );
 
-    // VI defaults
+    // VI defaults & localized phone screen labels (C4-2b)
     expect(screen.getByText("Đa nền tảng")).toBeTruthy();
-    expect(screen.getByText("HDNodes Delivery")).toBeTruthy();
-    expect(screen.getByText("Live Systems")).toBeTruthy();
+    expect(screen.getByText("HDNodes Vận hành")).toBeTruthy();
+    expect(screen.getByText("Đồng bộ đa thiết bị")).toBeTruthy();
+    expect(screen.getByText("Tiến độ Sprint")).toBeTruthy();
+    expect(screen.getByText("Hệ thống đang chạy")).toBeTruthy();
 
     // 4-column bar chart labels
     for (const col of ["S1", "S2", "S3", "Live"]) {
       expect(screen.getByText(col)).toBeTruthy();
     }
 
-    // Live Systems rows
+    // Localized VI system rows
     expect(screen.getByText("Brio Class Web & Mobile")).toBeTruthy();
-    expect(screen.getByText("Bespoke Portal")).toBeTruthy();
-    expect(screen.getByText("AI Worker Queue")).toBeTruthy();
+    expect(screen.getByText("Cổng vận hành may đo")).toBeTruthy();
+    expect(screen.getByText("Luồng xử lý AI")).toBeTruthy();
 
     // 4 floating satellite pills in VI
     expect(screen.getByText("Tốc độ tức thì")).toBeTruthy();
@@ -87,7 +94,7 @@ describe("Track T4 · DeviceSatellites, ProcessFounders & CtaFooter", () => {
     expect(screen.getByText("Brio Class Live")).toBeTruthy();
     expect(screen.getByText("May đo linh hoạt")).toBeTruthy();
 
-    // Trigger inquiry via circular → button in Live Systems
+    // Trigger inquiry via circular → button
     const exploreBtn = screen.getByRole("button", {
       name: /Khám phá hệ thống vận hành HDNodes/i,
     });
@@ -95,15 +102,21 @@ describe("Track T4 · DeviceSatellites, ProcessFounders & CtaFooter", () => {
     expect(screen.getByTestId("site-state").getAttribute("data-open")).toBe("true");
     expect(screen.getByTestId("site-state").getAttribute("data-topic")).toBe("bespoke");
 
-    // Switch VI -> EN
+    // Switch VI -> EN and verify English phone preview & satellite labels
     fireEvent.click(screen.getByTestId("toggle-locale"));
     expect(screen.getByText("Cross-platform")).toBeTruthy();
+    expect(screen.getByText("HDNodes Delivery")).toBeTruthy();
+    expect(screen.getByText("Multi-device sync")).toBeTruthy();
+    expect(screen.getByText("Sprint Velocity")).toBeTruthy();
+    expect(screen.getByText("Live Systems")).toBeTruthy();
+    expect(screen.getByText("Bespoke Portal")).toBeTruthy();
+    expect(screen.getByText("AI Worker Queue")).toBeTruthy();
     expect(screen.getByText("Instant performance")).toBeTruthy();
     expect(screen.getByText("Unified Design System")).toBeTruthy();
     expect(screen.getByText("Tailored workflows")).toBeTruthy();
   });
 
-  it("switches Process accordion (01) → (02) → (03) updating live card and renders Dave Nguyen & Kelvin Pham", () => {
+  it("switches Process accordion (01) → (02) → (03) with plain executive copy (zero Manrope jargon), mobile inline preview, and exact founders", () => {
     const { container } = render(
       <SiteProvider initialLocale="vi">
         <SiteHarness>
@@ -115,6 +128,7 @@ describe("Track T4 · DeviceSatellites, ProcessFounders & CtaFooter", () => {
     // Section anchor id="founders"
     const section = container.querySelector("section#founders");
     expect(section).not.toBeNull();
+    expect(section?.textContent).not.toMatch(/manrope/i);
 
     const liveCard = screen.getByTestId("process-live-card");
     expect(within(liveCard).getByText("(01)")).toBeTruthy();
@@ -124,7 +138,7 @@ describe("Track T4 · DeviceSatellites, ProcessFounders & CtaFooter", () => {
     expect(within(liveCard).getByText("KP")).toBeTruthy();
     expect(within(liveCard).getByText("+You")).toBeTruthy();
 
-    // Step (01) starts active
+    // Step (01) starts active + inline mobile deliverable pill shows step (01) output
     const step01Btn = screen.getByRole("button", { name: /\(01\)/i });
     const step02Btn = screen.getByRole("button", { name: /\(02\)/i });
     const step03Btn = screen.getByRole("button", { name: /\(03\)/i });
@@ -132,22 +146,34 @@ describe("Track T4 · DeviceSatellites, ProcessFounders & CtaFooter", () => {
     expect(step01Btn.getAttribute("aria-expanded")).toBe("true");
     expect(step02Btn.getAttribute("aria-expanded")).toBe("false");
     expect(step03Btn.getAttribute("aria-expanded")).toBe("false");
+    expect(screen.getByTestId("mobile-step-deliverable").textContent).toContain(
+      "Kiến trúc & Luồng cốt lõi"
+    );
 
-    // Click step (02)
+    // Click step (02): plain executive VI copy & zero "Manrope" jargon (C4-2a)
     fireEvent.click(step02Btn);
     expect(step01Btn.getAttribute("aria-expanded")).toBe("false");
     expect(step02Btn.getAttribute("aria-expanded")).toBe("true");
+    expect(screen.getByText("Thiết kế & lập trình theo tuần")).toBeTruthy();
+    expect(
+      screen.getByText("Giao diện tinh gọn, bàn giao bản chạy thử mỗi tuần.")
+    ).toBeTruthy();
+    expect(section?.textContent).not.toMatch(/manrope/i);
     expect(within(liveCard).getByText("(02)")).toBeTruthy();
-    expect(within(liveCard).getByText("Design System & Sprint Tuần")).toBeTruthy();
+    expect(within(liveCard).getByText("Thiết kế & Bản chạy hàng tuần")).toBeTruthy();
     expect(within(liveCard).getByText("72%")).toBeTruthy();
+    expect(screen.getByTestId("mobile-step-deliverable").textContent).toContain(
+      "Dave Nguyen & Kelvin Pham"
+    );
 
     // Click step (03)
     fireEvent.click(step03Btn);
     expect(step02Btn.getAttribute("aria-expanded")).toBe("false");
     expect(step03Btn.getAttribute("aria-expanded")).toBe("true");
     expect(within(liveCard).getByText("(03)")).toBeTruthy();
-    expect(within(liveCard).getByText("Triển khai & Mở rộng Production")).toBeTruthy();
+    expect(within(liveCard).getByText("Vận hành thực tế & Mở rộng")).toBeTruthy();
     expect(within(liveCard).getByText("100%")).toBeTruthy();
+    expect(section?.textContent).not.toMatch(/manrope/i);
 
     // Click KeycapButton inside live preview card
     const previewCta = within(liveCard).getByRole("button", {
@@ -161,15 +187,23 @@ describe("Track T4 · DeviceSatellites, ProcessFounders & CtaFooter", () => {
     expect(screen.getByRole("heading", { name: "Dave Nguyen" })).toBeTruthy();
     expect(screen.getByRole("heading", { name: "Kelvin Pham" })).toBeTruthy();
 
-    // Switch VI -> EN and verify English founder roles & process strings
+    // Switch VI -> EN and verify English founder roles, Step 02 plain EN copy, and zero "Manrope"
     fireEvent.click(screen.getByTestId("toggle-locale"));
     expect(screen.getByText("How we work")).toBeTruthy();
     expect(within(liveCard).getByText("Production Launch & Scale")).toBeTruthy();
+    fireEvent.click(step02Btn);
+    expect(screen.getByText("Weekly design & engineering sprints")).toBeTruthy();
+    expect(
+      screen.getByText(
+        "Clean interfaces and working software demos delivered every week."
+      )
+    ).toBeTruthy();
+    expect(section?.textContent).not.toMatch(/manrope/i);
     expect(screen.getByText("Co-Founder · Product & Systems Architecture")).toBeTruthy();
     expect(screen.getByText("Co-Founder · Engineering & Platform Craft")).toBeTruthy();
   });
 
-  it("renders inline Keycap CTA, 3-col footer links (brioclass.com, hdnodes.com, hdnodes.vn), and giant HDNodes wordmark", () => {
+  it("enforces dark obsidian #13121a backdrop on Section 8 CTA (C1-1) and verifies footer links & wordmark", () => {
     render(
       <SiteProvider initialLocale="vi">
         <SiteHarness>
@@ -177,6 +211,12 @@ describe("Track T4 · DeviceSatellites, ProcessFounders & CtaFooter", () => {
         </SiteHarness>
       </SiteProvider>
     );
+
+    // Regression assertion for BUG-01 / C1-1: .hdn-obsidian-cta + explicit #13121a (rgb(19, 18, 26))
+    const ctaBanner = screen.getByTestId("final-cta-banner");
+    expect(ctaBanner.className).toContain("hdn-obsidian-cta");
+    expect(ctaBanner.className).toContain("bg-[#13121a]");
+    expect(ctaBanner.style.backgroundColor).toBe("rgb(19, 18, 26)");
 
     // Inline CTA VI copy and trigger
     expect(screen.getByText("Khởi động sản phẩm hoặc")).toBeTruthy();

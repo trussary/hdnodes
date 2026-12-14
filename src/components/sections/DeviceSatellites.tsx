@@ -86,12 +86,12 @@ export function DeviceSatellites() {
       dotClass: "bg-[#27a868]",
     },
     {
-      name: "Bespoke Portal",
+      name: isVi ? "Cổng vận hành may đo" : "Bespoke Portal",
       badge: isVi ? "Đồng bộ" : "Synced",
       dotClass: "bg-[#7a44c2]",
     },
     {
-      name: "AI Worker Queue",
+      name: isVi ? "Luồng xử lý AI" : "AI Worker Queue",
       badge: "99.9%",
       dotClass: "bg-[#f59e0b]",
     },
@@ -212,7 +212,7 @@ export function DeviceSatellites() {
                     </span>
                     <div>
                       <div className="text-[13.5px] font-bold tracking-[-0.02em] text-[#15171c] leading-tight">
-                        HDNodes Delivery
+                        {isVi ? "HDNodes Vận hành" : "HDNodes Delivery"}
                       </div>
                       <div className="text-[11px] font-medium text-[#5f6571] leading-tight">
                         {isVi ? "Đồng bộ đa thiết bị" : "Multi-device sync"}
@@ -229,7 +229,7 @@ export function DeviceSatellites() {
                 <div className="mt-3.5 rounded-[20px] bg-[#f7f5fc] border border-[#5c2e92]/[0.08] p-3.5">
                   <div className="flex items-center justify-between mb-2.5">
                     <span className="text-[11.5px] font-semibold text-[#5f6571]">
-                      {isVi ? "Hiệu suất Sprint" : "Sprint Output"}
+                      {isVi ? "Tiến độ Sprint" : "Sprint Velocity"}
                     </span>
                     <span className="text-[12px] font-bold text-[#5c2e92] tabular-nums">
                       +148%
@@ -272,7 +272,7 @@ export function DeviceSatellites() {
                 <div className="mt-4">
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-[12.5px] font-bold tracking-[-0.02em] text-[#15171c]">
-                      Live Systems
+                      {isVi ? "Hệ thống đang chạy" : "Live Systems"}
                     </span>
                     <button
                       type="button"
@@ -299,7 +299,7 @@ export function DeviceSatellites() {
                             aria-hidden="true"
                             className={`w-1.5 h-1.5 rounded-full shrink-0 ${sys.dotClass}`}
                           />
-                          <span className="text-[12px] font-semibold text-[#15171c] truncate">
+                          <span className="text-[12px] font-semibold text-[#15171c] leading-snug">
                             {sys.name}
                           </span>
                         </div>

@@ -36,24 +36,24 @@ const STEPS: ProcessStep[] = [
     bodyEn: "Align goals, workflows, and core system architecture in week one.",
     previewTitleVi: "Kiến trúc & Luồng cốt lõi",
     previewTitleEn: "Architecture & Core Flows",
-    previewTagVi: "Tuần 1 · Blueprint",
+    previewTagVi: "Tuần 1 · Khảo sát & Chốt",
     previewTagEn: "Week 1 · Blueprint",
-    milestoneVi: "Sơ đồ dữ liệu & UI Foundation",
-    milestoneEn: "System Schema & UI Foundation",
+    milestoneVi: "Sơ đồ dữ liệu & khung giao diện",
+    milestoneEn: "System Schema & Interface Plan",
     progress: "34%",
   },
   {
     num: "02",
-    titleVi: "Thiết kế DS & lập trình theo Sprint",
-    titleEn: "Design System & weekly sprints",
-    bodyVi: "Thiết kế chuẩn Manrope, lập trình và demo bản chạy mỗi tuần.",
-    bodyEn: "Craft tactile interfaces and ship live production builds every week.",
-    previewTitleVi: "Design System & Sprint Tuần",
-    previewTitleEn: "Design System & Weekly Sprints",
-    previewTagVi: "Staging · Trực tiếp",
-    previewTagEn: "Staging · Live Build",
+    titleVi: "Thiết kế & lập trình theo tuần",
+    titleEn: "Weekly design & engineering sprints",
+    bodyVi: "Giao diện tinh gọn, bàn giao bản chạy thử mỗi tuần.",
+    bodyEn: "Clean interfaces and working software demos delivered every week.",
+    previewTitleVi: "Thiết kế & Bản chạy hàng tuần",
+    previewTitleEn: "Weekly Builds & Live Demos",
+    previewTagVi: "Bản chạy thử · Hàng tuần",
+    previewTagEn: "Live Demo · Weekly",
     milestoneVi: "Bản chạy thực tế mỗi thứ Sáu",
-    milestoneEn: "Interactive Staging Release Weekly",
+    milestoneEn: "Working Software Demo Every Friday",
     progress: "72%",
   },
   {
@@ -62,9 +62,9 @@ const STEPS: ProcessStep[] = [
     titleEn: "Production launch & scale",
     bodyVi: "Bàn giao mã nguồn sạch, giám sát vận hành và mở rộng.",
     bodyEn: "Launch clean code with full ownership, monitoring, and continuous scale.",
-    previewTitleVi: "Triển khai & Mở rộng Production",
+    previewTitleVi: "Vận hành thực tế & Mở rộng",
     previewTitleEn: "Production Launch & Scale",
-    previewTagVi: "Live · 99.9% SLA",
+    previewTagVi: "Vận hành · 99.9% ổn định",
     previewTagEn: "Live · 99.9% Uptime",
     milestoneVi: "100% mã nguồn & hạ tầng sẵn sàng",
     milestoneEn: "Full Code Ownership & Cloud Scale",
@@ -224,8 +224,8 @@ export function ProcessFounders() {
         ? "Co-Founder · Kiến trúc Sản phẩm & Hệ thống"
         : "Co-Founder · Product & Systems Architecture",
       focus: isVi
-        ? "Kiến trúc sản phẩm, Design System cho Brio Class và dự án riêng."
-        : "Architects product strategy and Design Systems across Brio Class and bespoke software.",
+        ? "Kiến trúc sản phẩm, giao diện chuẩn mực cho Brio Class và dự án riêng."
+        : "Architects product strategy and interfaces across Brio Class and bespoke software.",
       domainBadge: "brioclass.com · hdnodes.com",
       pillarTag: isVi ? "Sản phẩm & Kiến trúc" : "Product & Systems",
       crest: <FounderCrestDN />,
@@ -424,9 +424,26 @@ export function ProcessFounders() {
                     </div>
 
                     {isActive && (
-                      <p className="mt-3 pl-0 sm:pl-[42px] text-[14.5px] sm:text-[15.5px] leading-[1.5] font-medium text-white/90 max-w-[540px]">
-                        {isVi ? step.bodyVi : step.bodyEn}
-                      </p>
+                      <div className="pl-0 sm:pl-[42px]">
+                        <p className="mt-3 text-[14.5px] sm:text-[15.5px] leading-[1.5] font-medium text-white/90 max-w-[540px]">
+                          {isVi ? step.bodyVi : step.bodyEn}
+                        </p>
+
+                        <div
+                          data-testid="mobile-step-deliverable"
+                          className="lg:hidden bg-white/15 border border-white/20 rounded-xl px-3.5 py-2 mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[12.5px]"
+                        >
+                          <span className="font-semibold text-white inline-flex items-center gap-1.5">
+                            <CheckCircle2 className="w-3.5 h-3.5 text-[#ffc10f] shrink-0" />
+                            <span>
+                              {isVi ? step.previewTitleVi : step.previewTitleEn}
+                            </span>
+                          </span>
+                          <span className="text-white/85 font-medium text-[11.5px] tabular-nums">
+                            Dave Nguyen &amp; Kelvin Pham · {step.progress}
+                          </span>
+                        </div>
+                      </div>
                     )}
                   </button>
                 );
