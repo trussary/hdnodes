@@ -9,6 +9,8 @@ interface FooterLinkItem {
   labelVi: string;
   labelEn: string;
   href: string;
+  hrefVi?: string;
+  hrefEn?: string;
   external?: boolean;
 }
 
@@ -51,9 +53,11 @@ const FOOTER_COLUMNS: FooterColumn[] = [
         href: "#ecosystem",
       },
       {
-        labelVi: "hello@hdnodes.com",
-        labelEn: "hello@hdnodes.com",
-        href: "mailto:hello@hdnodes.com",
+        labelVi: "support@hdnodes.vn",
+        labelEn: "support@hdnodes.com",
+        href: "mailto:support@hdnodes.com",
+        hrefVi: "mailto:support@hdnodes.vn",
+        hrefEn: "mailto:support@hdnodes.com",
       },
     ],
   },
@@ -190,25 +194,30 @@ export function CtaFooter() {
                   {isVi ? col.headingVi : col.headingEn}
                 </h3>
                 <ul className="mt-3.5 space-y-2.5">
-                  {col.links.map((item) => (
-                    <li key={item.labelEn + item.href}>
-                      <a
-                        href={item.href}
-                        {...(item.external
-                          ? { target: "_blank", rel: "noopener noreferrer" }
-                          : {})}
-                        className="group inline-flex items-center gap-1 text-[14px] font-semibold text-[#15171c] hover:text-[#5c2e92] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8655c8] rounded-xs"
-                      >
-                        <span>{isVi ? item.labelVi : item.labelEn}</span>
-                        <span
-                          aria-hidden="true"
-                          className="text-[12.5px] text-[#7a44c2] transition-transform duration-200 group-hover:translate-x-[1.5px] group-hover:-translate-y-[1.5px]"
+                  {col.links.map((item) => {
+                    const resolvedHref = isVi
+                      ? (item.hrefVi ?? item.href)
+                      : (item.hrefEn ?? item.href);
+                    return (
+                      <li key={item.labelEn + item.href}>
+                        <a
+                          href={resolvedHref}
+                          {...(item.external
+                            ? { target: "_blank", rel: "noopener noreferrer" }
+                            : {})}
+                          className="group inline-flex items-center gap-1 text-[14px] font-semibold text-[#15171c] hover:text-[#5c2e92] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8655c8] rounded-xs"
                         >
-                          ↗
-                        </span>
-                      </a>
-                    </li>
-                  ))}
+                          <span>{isVi ? item.labelVi : item.labelEn}</span>
+                          <span
+                            aria-hidden="true"
+                            className="text-[12.5px] text-[#7a44c2] transition-transform duration-200 group-hover:translate-x-[1.5px] group-hover:-translate-y-[1.5px]"
+                          >
+                            ↗
+                          </span>
+                        </a>
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             ))}

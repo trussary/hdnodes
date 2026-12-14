@@ -321,8 +321,8 @@ describe("Track T1 · NavbarHero & InquiryModal", () => {
     expect(within(dialog).getByText(/^HDN-/)).toBeTruthy();
     expect(within(dialog).getByText(/Dave Nguyen & Kelvin Pham/)).toBeTruthy();
 
-    const mailtoLink = within(dialog).getByRole("link", { name: /hello@hdnodes\.com/i });
-    expect(mailtoLink.getAttribute("href")).toContain("mailto:hello@hdnodes.com");
+    const mailtoLink = within(dialog).getByRole("link", { name: /support@hdnodes\.vn/i });
+    expect(mailtoLink.getAttribute("href")).toContain("mailto:support@hdnodes.vn");
 
     const copyBtn = within(dialog).getByRole("button", { name: /Sao chép email/i });
     fireEvent.click(copyBtn);

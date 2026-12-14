@@ -238,8 +238,8 @@ describe("Track T4 · DeviceSatellites, ProcessFounders & CtaFooter", () => {
     const vnLink = screen.getByRole("link", { name: /^hdnodes\.vn$/i });
     expect(vnLink.getAttribute("href")).toBe("https://hdnodes.vn");
 
-    const mailLink = screen.getByRole("link", { name: /hello@hdnodes\.com/i });
-    expect(mailLink.getAttribute("href")).toBe("mailto:hello@hdnodes.com");
+    const mailLink = screen.getByRole("link", { name: /support@hdnodes\.vn/i });
+    expect(mailLink.getAttribute("href")).toBe("mailto:support@hdnodes.vn");
 
     // Founder links in footer
     const daveLink = screen.getByRole("link", { name: /Dave Nguyen/i });
@@ -255,6 +255,8 @@ describe("Track T4 · DeviceSatellites, ProcessFounders & CtaFooter", () => {
     expect(screen.getByText("Launch your next product or")).toBeTruthy();
     expect(screen.getByRole("button", { name: "Talk to HDNodes" })).toBeTruthy();
     expect(screen.getByText("Bespoke Software")).toBeTruthy();
+    const enMailLink = screen.getByRole("link", { name: /support@hdnodes\.com/i });
+    expect(enMailLink.getAttribute("href")).toBe("mailto:support@hdnodes.com");
     expect(
       screen.getByText("© 2026 HDNodes. Founded by Dave Nguyen & Kelvin Pham.")
     ).toBeTruthy();

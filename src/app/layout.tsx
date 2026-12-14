@@ -147,7 +147,21 @@ export default async function RootLayout({
           height: 512,
         },
         image: `${siteUrl}${ogImagePath}`,
-        email: "hello@hdnodes.com",
+        email: isVi ? "support@hdnodes.vn" : "support@hdnodes.com",
+        contactPoint: [
+          {
+            "@type": "ContactPoint",
+            contactType: "customer support",
+            email: "support@hdnodes.com",
+            availableLanguage: ["English"],
+          },
+          {
+            "@type": "ContactPoint",
+            contactType: "customer support",
+            email: "support@hdnodes.vn",
+            availableLanguage: ["Vietnamese"],
+          },
+        ],
         sameAs: ["https://hdnodes.com", "https://hdnodes.vn", "https://brioclass.com"],
         founders: [
           { "@type": "Person", name: "Dave Nguyen" },

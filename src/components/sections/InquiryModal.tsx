@@ -6,7 +6,8 @@ import { type InquiryTopic, useSite } from "@/context/SiteContext";
 import { GlossyIcon } from "@/components/ds/Primitives";
 
 const EMAIL_OR_PHONE_RE = /^([^\s@]+@[^\s@]+\.[^\s@]+|\+?[0-9][0-9\s\-().]{6,18})$/;
-const DIRECT_EMAIL = "hello@hdnodes.com";
+const SUPPORT_EMAIL_COM = "support@hdnodes.com";
+const SUPPORT_EMAIL_VN = "support@hdnodes.vn";
 
 const TOPICS: { id: InquiryTopic; vi: string; en: string }[] = [
   { id: "bespoke", vi: "May đo", en: "Bespoke" },
@@ -29,6 +30,7 @@ interface ConfirmationState {
 export function InquiryModal() {
   const { locale, inquiryOpen, inquiryTopic, closeInquiry } = useSite();
   const isVi = locale === "vi";
+  const directEmail = isVi ? SUPPORT_EMAIL_VN : SUPPORT_EMAIL_COM;
 
   const [topic, setTopic] = useState<InquiryTopic>(inquiryTopic);
   const [name, setName] = useState("");
@@ -98,8 +100,8 @@ export function InquiryModal() {
         : "Note must be 2000 characters or fewer.";
     }
     return isVi
-      ? "Không thể gửi yêu cầu. Vui lòng thử lại hoặc gửi email tới hello@hdnodes.com."
-      : "Could not submit inquiry. Please retry or email hello@hdnodes.com.";
+      ? `Không thể gửi yêu cầu. Vui lòng thử lại hoặc gửi email tới ${SUPPORT_EMAIL_VN}.`
+      : `Could not submit inquiry. Please retry or email ${SUPPORT_EMAIL_COM}.`;
   };
 
   const validateClient = (): FormErrors => {
@@ -185,7 +187,7 @@ export function InquiryModal() {
   const handleCopyEmail = async () => {
     try {
       if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(DIRECT_EMAIL);
+        await navigator.clipboard.writeText(directEmail);
       }
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2200);
@@ -296,13 +298,13 @@ export function InquiryModal() {
                 {/* One-click Copy & Mailto Bar */}
                 <div className="mt-4 pt-3.5 border-t border-[#e5e1eb]/80 flex flex-wrap items-center justify-between gap-2">
                   <a
-                    href={`mailto:${DIRECT_EMAIL}?subject=${encodeURIComponent(
+                    href={`mailto:${directEmail}?subject=${encodeURIComponent(
                       `HDNodes [${confirmation.referenceId}]`
                     )}`}
                     className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#5c2e92] hover:text-[#2c225f] transition-colors"
                   >
                     <Mail className="w-3.5 h-3.5" />
-                    <span>{DIRECT_EMAIL}</span>
+                    <span>{directEmail}</span>
                   </a>
 
                   <button
@@ -478,11 +480,11 @@ export function InquiryModal() {
               {/* Submit Keycap CTA + Direct Email Fallback */}
               <div className="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-[#e5e1eb]/80">
                 <a
-                  href={`mailto:${DIRECT_EMAIL}`}
+                  href={`mailto:${directEmail}`}
                   className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#5f6571] hover:text-[#5c2e92] transition-colors"
                 >
                   <Mail className="w-3.5 h-3.5" />
-                  <span>{DIRECT_EMAIL}</span>
+                  <span>{directEmail}</span>
                 </a>
 
                 <button
