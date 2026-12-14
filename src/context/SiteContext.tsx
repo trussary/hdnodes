@@ -33,7 +33,7 @@ export function SiteProvider({
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const saved = window.localStorage.getItem("hdnodes-locale");
+    const saved = window.localStorage?.getItem?.("hdnodes-locale");
     if (saved === "vi" || saved === "en") {
       setLocaleState(saved);
       document.documentElement.lang = saved;
@@ -43,7 +43,7 @@ export function SiteProvider({
   const setLocale = useCallback((next: Locale) => {
     setLocaleState(next);
     if (typeof window !== "undefined") {
-      window.localStorage.setItem("hdnodes-locale", next);
+      window.localStorage?.setItem?.("hdnodes-locale", next);
       document.documentElement.lang = next;
     }
   }, []);
