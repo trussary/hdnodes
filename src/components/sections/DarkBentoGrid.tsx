@@ -74,10 +74,10 @@ const COPY: Record<Locale, BentoCopy> = {
 };
 
 const WHITE_CARD_BASE =
-  "bg-white text-[#15171c] rounded-[26px] p-7 flex flex-col justify-between min-h-[245px] shadow-[0_20px_44px_-16px_rgba(0,0,0,0.48),inset_0_1px_0_#ffffff] transition-transform duration-300 ease-out hover:-translate-y-0.5";
+  "bg-white text-[#15171c] rounded-[26px] min-h-0 gap-5 p-6 md:min-h-[245px] md:p-7 flex flex-col justify-between shadow-[0_20px_44px_-16px_rgba(0,0,0,0.48),inset_0_1px_0_#ffffff] transition-transform duration-300 ease-out hover:-translate-y-0.5";
 
 const STAT_CARD_BASE =
-  "hdn-cushion-violet hdn-grid-overlay rounded-[26px] p-7 flex flex-col items-center justify-center text-center min-h-[245px] relative overflow-hidden transition-transform duration-300 ease-out hover:-translate-y-0.5";
+  "hdn-cushion-violet hdn-grid-overlay rounded-[26px] min-h-[168px] p-6 md:min-h-[245px] md:p-7 flex flex-col items-center justify-center text-center relative overflow-hidden transition-transform duration-300 ease-out hover:-translate-y-0.5";
 
 export function DarkBentoGrid() {
   const { locale } = useSite();
@@ -118,7 +118,7 @@ export function DarkBentoGrid() {
         {/* Asymmetric 4-Column Bento Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 md:grid-flow-dense gap-4 max-w-[1200px] mx-auto">
           {/* (1) Tall Studio Photo Card (Col 1–2, Row 1–2) */}
-          <article className="md:col-span-2 lg:col-span-2 lg:row-span-2 rounded-[26px] overflow-hidden relative min-h-[380px] sm:min-h-[440px] lg:min-h-[520px] group bg-[#181720] shadow-[0_24px_50px_-18px_rgba(0,0,0,0.6)]">
+          <article className="md:col-span-2 lg:col-span-2 lg:row-span-2 rounded-[26px] overflow-hidden relative min-h-[320px] md:min-h-[380px] lg:min-h-[520px] group bg-[#181720] shadow-[0_24px_50px_-18px_rgba(0,0,0,0.6)]">
             <Image
               src="/images/bento-phone.jpg"
               alt={t.photoAlt}
@@ -155,7 +155,7 @@ export function DarkBentoGrid() {
                 <Globe className="w-5 h-5 stroke-[2.2]" />
               </GlossyIcon>
             </div>
-            <div className="mt-8">
+            <div>
               <h3 className="text-[19px] sm:text-[20px] font-bold tracking-[-0.03em] leading-[1.2] text-[#15171c]">
                 {t.webTitle}
               </h3>
@@ -204,7 +204,7 @@ export function DarkBentoGrid() {
                 <Sparkles className="w-5 h-5 stroke-[2.2]" />
               </GlossyIcon>
             </div>
-            <div className="mt-8">
+            <div>
               <h3 className="text-[19px] sm:text-[20px] font-bold tracking-[-0.03em] leading-[1.2] text-[#15171c]">
                 {t.aiTitle}
               </h3>
@@ -221,7 +221,7 @@ export function DarkBentoGrid() {
                 <ShieldCheck className="w-5 h-5 stroke-[2.2]" />
               </GlossyIcon>
             </div>
-            <div className="mt-8">
+            <div>
               <h3 className="text-[19px] sm:text-[20px] font-bold tracking-[-0.03em] leading-[1.2] text-[#15171c]">
                 {t.secTitle}
               </h3>
@@ -232,7 +232,7 @@ export function DarkBentoGrid() {
           </article>
 
           {/* (7) Bottom-Mid Wide White Card (Col 2–3, Row 3) */}
-          <article className={`${WHITE_CARD_BASE} md:col-span-2 lg:col-span-2 sm:p-8`}>
+          <article className={`${WHITE_CARD_BASE} md:col-span-2 lg:col-span-2 md:p-8`}>
             <div className="flex flex-wrap items-start justify-between gap-3">
               <GlossyIcon tone="gold" size="lg">
                 <Blocks className="w-5 h-5 stroke-[2.2]" />
@@ -248,7 +248,7 @@ export function DarkBentoGrid() {
                 ))}
               </div>
             </div>
-            <div className="mt-8">
+            <div>
               <h3 className="text-[19px] sm:text-[21px] font-bold tracking-[-0.03em] leading-[1.2] text-[#15171c]">
                 {t.archTitle}
               </h3>

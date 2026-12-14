@@ -258,4 +258,41 @@ describe("Track T3 — DarkBentoGrid & HubConvergence", () => {
     expect(screen.getByText("Lõi công nghệ HDNodes")).toBeDefined();
     expect(screen.getByText("Web & SaaS chuẩn mực")).toBeDefined();
   });
+
+  it("applies compact mobile vertical rhythm on DarkBentoGrid cards while preserving md/lg geometry (C4-1)", () => {
+    const { container } = render(
+      <SiteProvider initialLocale="vi">
+        <DarkBentoGrid />
+      </SiteProvider>
+    );
+
+    const articles = Array.from(container.querySelectorAll("article"));
+    expect(articles.length).toBe(8);
+
+    // (1) Studio photo card uses compact mobile min-h-[320px] scaling to md:min-h-[380px] lg:min-h-[520px]
+    const photoCard = articles[0];
+    expect(photoCard.className).toContain("min-h-[320px]");
+    expect(photoCard.className).toContain("md:min-h-[380px]");
+    expect(photoCard.className).toContain("lg:min-h-[520px]");
+
+    // White feature cards (indices 1, 4, 5, 6) have min-h-0 gap-5 p-6 on mobile and md:min-h-[245px] on tablet/desktop
+    for (const idx of [1, 4, 5, 6]) {
+      const cls = articles[idx].className.split(/\s+/);
+      expect(cls).toContain("min-h-0");
+      expect(cls).toContain("gap-5");
+      expect(cls).toContain("p-6");
+      expect(cls).toContain("md:min-h-[245px]");
+      expect(cls).not.toContain("min-h-[245px]");
+    }
+
+    // Violet cushion stat cards (indices 2, 3, 7) have min-h-[168px] p-6 on mobile and md:min-h-[245px] md:p-7 on tablet/desktop
+    for (const idx of [2, 3, 7]) {
+      const cls = articles[idx].className.split(/\s+/);
+      expect(cls).toContain("min-h-[168px]");
+      expect(cls).toContain("p-6");
+      expect(cls).toContain("md:min-h-[245px]");
+      expect(cls).toContain("md:p-7");
+      expect(cls).not.toContain("min-h-[245px]");
+    }
+  });
 });
