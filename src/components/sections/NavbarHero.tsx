@@ -110,14 +110,18 @@ export function NavbarHero() {
 
   const headingLines = isVi
     ? isBespoke
-      ? ["May đo phần mềm chuẩn.", "Từ đội ngũ xây sản phẩm."]
+      ? ["Phần mềm may đo,", "chuẩn mực đội làm sản phẩm."]
       : ["Xây sản phẩm riêng.", "May đo phần mềm chuẩn."]
     : isBespoke
-    ? ["Bespoke systems, built right.", "Engineered by product makers."]
+    ? ["Bespoke software,", "built by product makers."]
     : ["Own software products.", "Bespoke systems, built right."];
 
   const leadText = isVi
-    ? "Từ hệ sinh thái Brio Class đến phần mềm thiết kế riêng cho doanh nghiệp."
+    ? isBespoke
+      ? "Thiết kế và lập trình hệ thống riêng trực tiếp cùng hai nhà sáng lập."
+      : "Từ hệ sinh thái Brio Class đến phần mềm thiết kế riêng cho doanh nghiệp."
+    : isBespoke
+    ? "Tailor-made web, mobile, and AI systems engineered directly with our founders."
     : "Home of Brio Class, upcoming SaaS products, and tailor-made enterprise software.";
 
   const switchCaption = isVi
@@ -367,11 +371,11 @@ export function NavbarHero() {
         <BlurRevealHeading
           as="h1"
           lines={headingLines}
-          className="max-w-[920px] mx-auto text-[40px] sm:text-[58px] lg:text-[68px] leading-[1.03]"
+          className="max-w-[980px] mx-auto text-[40px] sm:text-[58px] lg:text-[68px] leading-[1.03]"
         />
 
         {/* Concise 1-Line Typewriter Subtitle */}
-        <div className="mt-5 sm:mt-6 max-w-[610px] mx-auto">
+        <div className="mt-5 sm:mt-6 max-w-[680px] mx-auto">
           <TypewriterLead text={leadText} className="text-center" />
         </div>
 

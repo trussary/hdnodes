@@ -9,8 +9,8 @@ const EMAIL_OR_PHONE_RE = /^([^\s@]+@[^\s@]+\.[^\s@]+|\+?[0-9][0-9\s\-().]{6,18}
 const DIRECT_EMAIL = "hello@hdnodes.com";
 
 const TOPICS: { id: InquiryTopic; vi: string; en: string }[] = [
-  { id: "bespoke", vi: "Phần mềm may đo", en: "Bespoke Software" },
-  { id: "product", vi: "Hợp tác sản phẩm", en: "Product Partnership" },
+  { id: "bespoke", vi: "May đo", en: "Bespoke" },
+  { id: "product", vi: "Sản phẩm", en: "Partnership" },
   { id: "brio", vi: "Brio Class", en: "Brio Class" },
 ];
 
@@ -338,11 +338,11 @@ export function InquiryModal() {
           ) : (
             /* Concise Project Inquiry Form */
             <form onSubmit={handleSubmit} noValidate className="mt-5">
-              {/* 3 Pill Topic Tabs */}
+              {/* 3 Balanced Single-Row Pill Topic Tabs */}
               <div
                 role="tablist"
                 aria-label={isVi ? "Chủ đề liên hệ" : "Inquiry topic"}
-                className="flex flex-wrap gap-1.5 p-1.5 rounded-2xl bg-[#f5f4f8] border border-[#e5e1eb]/80"
+                className="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-[#f5f4f8] border border-[#e5e1eb]/80"
               >
                 {TOPICS.map((item) => {
                   const active = topic === item.id;
@@ -353,7 +353,7 @@ export function InquiryModal() {
                       role="tab"
                       aria-selected={active}
                       onClick={() => setTopic(item.id)}
-                      className={`flex-1 min-w-[116px] py-2 px-3 rounded-xl text-[12.5px] font-semibold tracking-[-0.01em] cursor-pointer transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8655c8] ${
+                      className={`w-full py-2 px-2 sm:px-3 rounded-xl text-[12.5px] sm:text-[13px] font-semibold tracking-[-0.015em] whitespace-nowrap text-center cursor-pointer transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8655c8] ${
                         active
                           ? "bg-gradient-to-b from-[#7d47c5] to-[#5c2e92] text-white shadow-[0_4px_10px_rgba(92,46,146,0.28),inset_0_1px_0_rgba(255,255,255,0.3)]"
                           : "text-[#464b56] hover:text-[#15171c] hover:bg-white/70"
@@ -380,7 +380,6 @@ export function InquiryModal() {
                     name="name"
                     type="text"
                     autoComplete="name"
-                    maxLength={120}
                     value={name}
                     onChange={(e) => {
                       setName(e.target.value);
@@ -415,7 +414,6 @@ export function InquiryModal() {
                     name="contact"
                     type="text"
                     autoComplete="email"
-                    maxLength={160}
                     value={contact}
                     onChange={(e) => {
                       setContact(e.target.value);
@@ -449,7 +447,6 @@ export function InquiryModal() {
                     id="hdn-inquiry-message"
                     name="message"
                     type="text"
-                    maxLength={2000}
                     value={message}
                     onChange={(e) => {
                       setMessage(e.target.value);

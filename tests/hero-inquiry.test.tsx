@@ -108,16 +108,18 @@ describe("Track T1 · NavbarHero & InquiryModal", () => {
     ).toBeTruthy();
     expect(screen.getByRole("button", { name: "Start a project" })).toBeTruthy();
 
-    // Open modal in EN and verify English copy
+    // Open modal in EN and verify English copy & single-row 3-column topic tabs
     fireEvent.click(screen.getByRole("button", { name: "Build with HDNodes" }));
     const dialog = screen.getByRole("dialog");
     expect(within(dialog).getByText("Start with HDNodes")).toBeTruthy();
-    expect(within(dialog).getByRole("tab", { name: "Bespoke Software" })).toBeTruthy();
-    expect(within(dialog).getByRole("tab", { name: "Product Partnership" })).toBeTruthy();
+    const tablist = within(dialog).getByRole("tablist");
+    expect(tablist.className).toContain("grid-cols-3");
+    expect(within(dialog).getByRole("tab", { name: "Bespoke" })).toBeTruthy();
+    expect(within(dialog).getByRole("tab", { name: "Partnership" })).toBeTruthy();
     expect(within(dialog).getByRole("tab", { name: "Brio Class" })).toBeTruthy();
   });
 
-  it("toggles the 3D Glossy Violet Pill Switch between Product Studio & Bespoke Lab", () => {
+  it("toggles the 3D Glossy Violet Pill Switch between Product Studio & Bespoke Lab in VI and EN", () => {
     renderHeroWithModal();
 
     const pillSwitch = screen.getByRole("switch");
@@ -128,11 +130,26 @@ describe("Track T1 · NavbarHero & InquiryModal", () => {
 
     expect(pillSwitch.getAttribute("aria-checked")).toBe("true");
     expect(screen.getByText(/Bespoke Software Lab/i)).toBeTruthy();
-    const h1 = screen.getByRole("heading", { level: 1 });
-    expect(h1.textContent).toContain("May đo phần mềm chuẩn.");
-    expect(h1.textContent).toContain("Từ đội ngũ xây sản phẩm.");
+    const h1Vi = screen.getByRole("heading", { level: 1 });
+    expect(h1Vi.textContent).toContain("Phần mềm may đo,");
+    expect(h1Vi.textContent).toContain("chuẩn mực đội làm sản phẩm.");
+    expect(
+      screen.getByLabelText("Thiết kế và lập trình hệ thống riêng trực tiếp cùng hai nhà sáng lập.")
+    ).toBeTruthy();
 
-    // Toggle mobile menu drawer as well
+    // Switch to EN while bespoke mode is active and verify balanced 2-line H1 + bespoke subtitle
+    fireEvent.click(screen.getByRole("button", { name: "EN" }));
+    const h1En = screen.getByRole("heading", { level: 1 });
+    expect(h1En.textContent).toContain("Bespoke software,");
+    expect(h1En.textContent).toContain("built by product makers.");
+    expect(
+      screen.getByLabelText(
+        "Tailor-made web, mobile, and AI systems engineered directly with our founders."
+      )
+    ).toBeTruthy();
+
+    // Switch back to VI and toggle mobile menu drawer
+    fireEvent.click(screen.getByRole("button", { name: "VI" }));
     const menuToggle = screen.getByRole("button", { name: /Mở menu điều hướng/i });
     fireEvent.click(menuToggle);
     expect(screen.getByRole("navigation", { name: /Menu di động/i })).toBeTruthy();
@@ -147,8 +164,8 @@ describe("Track T1 · NavbarHero & InquiryModal", () => {
     const dialog = screen.getByRole("dialog");
     expect(dialog.getAttribute("aria-modal")).toBe("true");
 
-    const bespokeTab = within(dialog).getByRole("tab", { name: "Phần mềm may đo" });
-    const productTab = within(dialog).getByRole("tab", { name: "Hợp tác sản phẩm" });
+    const bespokeTab = within(dialog).getByRole("tab", { name: "May đo" });
+    const productTab = within(dialog).getByRole("tab", { name: "Sản phẩm" });
     const brioTab = within(dialog).getByRole("tab", { name: "Brio Class" });
 
     expect(bespokeTab.getAttribute("aria-selected")).toBe("true");
@@ -219,6 +236,30 @@ describe("Track T1 · NavbarHero & InquiryModal", () => {
     });
   });
 
+  it("rejects >120-char Name input with explicit 2–120 error instead of silent truncation (BUG-03)", () => {
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    renderHeroWithModal();
+
+    fireEvent.click(screen.getByRole("button", { name: "Hợp tác cùng HDNodes" }));
+    const dialog = screen.getByRole("dialog");
+
+    const nameInput = within(dialog).getByLabelText(/Tên hoặc doanh nghiệp/i) as HTMLInputElement;
+    expect(nameInput.getAttribute("maxLength")).toBeNull();
+
+    const longName = "A".repeat(150);
+    fireEvent.change(nameInput, { target: { value: longName } });
+    expect(nameInput.value.length).toBe(150);
+
+    fireEvent.change(within(dialog).getByLabelText(/Email hoặc số điện thoại/i), {
+      target: { value: "minh@congty.vn" },
+    });
+    fireEvent.click(within(dialog).getByRole("button", { name: /Gửi yêu cầu/i }));
+
+    const alert = within(dialog).getByRole("alert");
+    expect(alert.textContent).toBe("Vui lòng nhập tên hợp lệ (2–120 ký tự).");
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
   it("submits inquiry via POST /api/inquiries, prevents double-submit, and shows tactile confirmation", async () => {
     let resolveFetch!: (res: Response) => void;
     const fetchSpy = vi.spyOn(globalThis, "fetch").mockImplementation(
@@ -244,7 +285,7 @@ describe("Track T1 · NavbarHero & InquiryModal", () => {
     fireEvent.click(screen.getByRole("button", { name: "Hợp tác cùng HDNodes" }));
     const dialog = screen.getByRole("dialog");
 
-    fireEvent.click(within(dialog).getByRole("tab", { name: "Hợp tác sản phẩm" }));
+    fireEvent.click(within(dialog).getByRole("tab", { name: "Sản phẩm" }));
     fireEvent.change(within(dialog).getByLabelText(/Tên hoặc doanh nghiệp/i), {
       target: { value: "Minh Tran · VietTech" },
     });
