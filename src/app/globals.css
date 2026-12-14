@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+:root {
+  /* Brio Class Kinship Palette + Reference DS Surface Architecture */
+  --c-surface: #ffffff;
+  --c-ground: #f5f4f8;
+  --c-sunken: #f7f8fa;
+  --c-plane: #edeff3;
+  --c-ink: #15171c;
+  --c-ink-2: #464b56;
+  --c-ink-3: #5f6571;
+  --c-ink-4: #8a909b;
+  --c-hair: #e5e1eb;
+  --c-hair-subtle: rgba(21, 23, 28, 0.07);
+
+  /* Brand Royal Violet & Gold Spark (from Brio DS) */
+  --c-primary: #5c2e92;
+  --c-primary-deep: #2c225f;
+  --c-violet: #8655c8;
+  --c-violet-bright: #a374ea;
+  --c-violet-light: #b89ae8;
+  --c-soft-violet: #f2ecfa;
+  --c-hero-lavender: #e2dafb;
+  --c-gold: #ffc10f;
+  --c-gold-deep: #f8951d;
+
+  /* Obsidian Dark Surfaces */
+  --c-obsidian: #131318;
+  --c-obsidian-mid: #1e1d27;
+  --c-obsidian-top: #282634;
+
+  /* Motion Curves */
+  --ease-emph: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@theme inline {
+  --font-sans: var(--font-manrope), ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --color-surface: var(--c-surface);
+  --color-ground: var(--c-ground);
+  --color-ink: var(--c-ink);
+  --color-ink-2: var(--c-ink-2);
+  --color-ink-3: var(--c-ink-3);
+  --color-ink-4: var(--c-ink-4);
+  --color-hair: var(--c-hair);
+  --color-brand: var(--c-primary);
+  --color-brand-deep: var(--c-primary-deep);
+  --color-brand-violet: var(--c-violet);
+  --color-brand-light: var(--c-violet-light);
+  --color-brand-soft: var(--c-soft-violet);
+  --color-brand-gold: var(--c-gold);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: var(--c-surface);
+  color: var(--c-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background-color: var(--c-surface);
+  color: var(--c-ink);
+  overflow-x: clip;
+}
+
+/* Architectural 1px grid overlays (from Reference DS) */
+.hdn-grid-overlay {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.085) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.085) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.hdn-grid-overlay-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Tactile 3D Glossy Violet Cushion Card (Bento Stat Tiles, Hub Node, Active Step) */
+.hdn-cushion-violet {
+  background: linear-gradient(155deg, #a678ee 0%, #7a44c2 46%, #5c2e92 100%);
+  box-shadow:
+    inset 0 2.5px 10px rgba(255, 255, 255, 0.48),
+    inset 0 -8px 20px rgba(31, 13, 66, 0.36),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.22),
+    0 20px 42px -16px rgba(92, 46, 146, 0.46);
+}
+
+/* Soft Surface Showcase Card (Section 2 & Accordion Inactive) */
+.hdn-card-soft {
+  background: linear-gradient(180deg, #ffffff 0%, #f6f5fa 100%);
+  box-shadow: inset 0 -1px 0 rgba(92, 46, 146, 0.05);
+}
+
+/* Floating Elevated UI Widget */
+.hdn-widget-float {
+  background: #ffffff;
+  box-shadow:
+    0 22px 48px -14px rgba(21, 23, 28, 0.13),
+    0 3px 10px rgba(21, 23, 28, 0.05),
+    0 0 0 1px rgba(21, 23, 28, 0.04);
+}
+
+/* Obsidian Bezel Frame (Section 3 Split Cards) */
+.hdn-obsidian-frame {
+  background: linear-gradient(180deg, #272632 0%, #14141a 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 26px 52px -20px rgba(21, 23, 28, 0.34);
+}
+
+/* Full-bleed Dark Section Gradient */
+.hdn-dark-section {
+  background: linear-gradient(180deg, #24222f 0%, #121118 100%);
+}
+
+/* Hero Cloud Drift Animation */
+@keyframes hdnCloudDrift {
+  0% {
+    transform: translate3d(-1.5%, 0, 0) scale(1.06);
+  }
+  50% {
+    transform: translate3d(1.5%, -0.5%, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(-1.5%, 0, 0) scale(1.06);
+  }
+}
+
+.hdn-cloud-drift {
+  animation: hdnCloudDrift 26s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Animated Dashed SVG Connector */
+@keyframes hdnDashFlow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.hdn-dash-flow {
+  animation: hdnDashFlow 1.8s linear infinite;
+}
+
+/* Typewriter Caret */
+@keyframes hdnCaretBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.hdn-caret {
+  display: inline-block;
+  width: 1.5px;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background-color: var(--c-primary);
+  animation: hdnCaretBlink 0.75s infinite;
+}
+
+/* Gentle Satellite Float */
+@keyframes hdnFloatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.hdn-float-slow {
+  animation: hdnFloatSlow 5.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hdn-cloud-drift,
+  .hdn-dash-flow,
+  .hdn-float-slow,
+  .hdn-caret {
+    animation: none !important;
+    transform: none !important;
+  }
+}

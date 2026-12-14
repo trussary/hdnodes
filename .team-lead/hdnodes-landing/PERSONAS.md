@@ -1,0 +1,7 @@
+# Personas
+
+| id | who | device · locale · network | tech comfort · patience | core journeys | scenarios |
+|---|---|---|---|---|---|
+| P1 | Minh Tran, 38, Founder & CEO of a 120-staff logistics & retail business in HCMC looking for a reliable studio to build custom operational software ("phần mềm may đo") | desktop (1440×900) · `vi` · fast broadband | medium · low patience for long walls of text | J1, J2, J3, J5 | Land on HDNodes, quickly understand if they build real products of their own and offer custom software, check who the founders are and how their 3-step workflow works, then send a bespoke software inquiry. |
+| P2 | Sarah Jenkins, 34, International EdTech Product Partner & SaaS Scout exploring `hdnodes.com` after hearing about Brio Class | desktop (1440×900) · `en` · broadband | high · sharp eye for UI/motion polish & English copy clarity | J1, J2, J4, J5 | Switch the site to English, inspect HDNodes' product ecosystem (Brio Class + upcoming products), interact with the hero toggle and accordion widgets, verify founders Dave Nguyen & Kelvin Pham, and submit a product partnership message. |
+| P3 | Hoang Le, 29, Operations Manager browsing from a phone between meetings | phone (390×844) · `vi` · 4G | medium · gives up if buttons overflow or text is cramped | J1, J3, J4, J5 | Browse top-to-bottom on mobile, test mobile navigation/CTA, tap the workflow steps `(01)`–`(03)`, check founders and domains (`.com` / `.vn`), and send a quick inquiry from mobile. |
