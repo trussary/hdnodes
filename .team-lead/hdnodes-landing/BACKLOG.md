@@ -2,7 +2,14 @@
 
 | id | kind | journey | severity | summary | decision | status | rounds seen |
 |---|---|---|---|---|---|---|---|
-| F1 | feature | J1, J4, J5 | — | Sticky/top Ref Navbar (`HDNodes` logo, anchors, `VI/EN` toggle, Keycap CTA), lavender-cloud Hero with interactive 3D pill toggle, blur-reveal H1, typewriter lead, masked CTA, 4 glossy mini pills, domain strip, and interactive Project Inquiry Modal | ADD | OPEN | r0 |
-| F2 | feature | J1, J2 | — | Section 2 (3-column floating UI widget cards: Brio Class live product, HDNodes Product Lab pipeline, Bespoke software collaboration) + Section 3 (3 alternating split cards with obsidian/violet-grid frames & animated counters `2.5×`, `100%`, `99.9%`) | ADD | OPEN | r0 |
-| F3 | feature | J2 | — | Section 4 (Full-bleed Dark Bento Grid with `bento-phone.jpg`, 4 white glossy-squircle cards, 3 glossy 3D violet cushion stat cards) + Section 5 (Before → After animated dashed SVG Hub Convergence around 3D `HDNodes` squircle node) | ADD | OPEN | r0 |
-| F4 | feature | J2, J3, J5 | — | Section 6 (Mobile mockup + 4 floating parallax satellite pills over rounded violet bottom wash) + Section 7 (3-step interactive workflow accordion + dedicated Founders spotlight for Dave Nguyen & Kelvin Pham) + Section 8 (Dark inline Keycap CTA banner) + Section 9 (3-col `↗` footer + `footer-horizon.jpg` dawn meadow + giant edge-to-edge `HDNodes` wordmark) | ADD | OPEN | r0 |
+| F1 | feature | J1, J4, J5 | — | Navbar, Atmospheric Hero & Project Inquiry Modal | ADD | CLOSED (`4f2dd39`) | r0–r1 |
+| F2 | feature | J1, J2 | — | Section 2 (3-col Pillars) + Section 3 (Split Metrics) | ADD | CLOSED (`181ae9d`, `21499ba`) | r0–r1 |
+| F3 | feature | J2 | — | Section 4 (Dark Bento) + Section 5 (Hub Convergence) | ADD | CLOSED (`fa695f5`) | r0–r1 |
+| F4 | feature | J2, J3, J5 | — | Section 6 (Mobile Satellites) + Section 7 (Process & Founders) + Section 8 (Dark CTA) + Section 9 (Horizon Footer) | ADD | CLOSED (`d88cd37`, `134ac40`, `498534d`) | r0–r1 |
+| C1-1 | bug | J5 | major | Section 8 Inline Dark CTA white-on-white contrast failure due to `.hdn-grid-overlay-dark` overriding `background-image` | FIX | OPEN | r1 |
+| C2-1 | bug | J1–J4 | major | Scroll blur-reveal & typewriter lag fast skimming + duplicate `innerText` | FIX | OPEN | r1 |
+| C3-1 | bug | J1, J2 | major | Mid-word `...` truncation in Pillar/Split cards & floating `HDNodes Lab ✓` pill overlapping row 4 + metric benchmark sub-note | FIX | OPEN | r1 |
+| C3-2 | bug | J5 | minor | Inquiry Modal silent `>120` char name truncation (`BUG-03`) & 2+1 wrapping topic pills | FIX | OPEN | r1 |
+| C3-3 | polish | J1, J4 | polish | EN Bespoke toggle H1 orphan line wrap + `?lang=en` / `hdnodes.com` locale support | ADD | OPEN | r1 |
+| C4-1 | bug | J2 | minor | Tall empty white voids in mobile single-column Bento cards (`min-h-[245px]`) | FIX | OPEN | r1 |
+| C4-2 | polish | J2, J3 | minor | Remove `"Manrope"`/`"DS"` jargon in Step 02, add mobile inline deliverable preview on accordion steps, and localize VI phone preview labels | FIX | OPEN | r1 |

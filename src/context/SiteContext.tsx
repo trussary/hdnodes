@@ -33,10 +33,23 @@ export function SiteProvider({
 
   useEffect(() => {
     if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const queryLang = params.get("lang");
+    if (queryLang === "vi" || queryLang === "en") {
+      setLocaleState(queryLang);
+      window.localStorage?.setItem?.("hdnodes-locale", queryLang);
+      document.documentElement.lang = queryLang;
+      return;
+    }
     const saved = window.localStorage?.getItem?.("hdnodes-locale");
     if (saved === "vi" || saved === "en") {
       setLocaleState(saved);
       document.documentElement.lang = saved;
+      return;
+    }
+    if (window.location.hostname.endsWith("hdnodes.com")) {
+      setLocaleState("en");
+      document.documentElement.lang = "en";
     }
   }, []);
 

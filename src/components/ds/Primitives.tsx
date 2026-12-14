@@ -16,7 +16,7 @@ function usePrefersReducedMotion(): boolean {
   return reduced;
 }
 
-export function useInViewport<T extends HTMLElement>(threshold = 0.16) {
+export function useInViewport<T extends HTMLElement>(threshold = 0.05) {
   const ref = useRef<T | null>(null);
   const [visible, setVisible] = useState(() => {
     // Immediately visible in non-IntersectionObserver test environments (JSDOM)
@@ -44,7 +44,7 @@ export function useInViewport<T extends HTMLElement>(threshold = 0.16) {
           }
         }
       },
-      { threshold, rootMargin: "0px 0px -40px 0px" }
+      { threshold, rootMargin: "0px 0px 64px 0px" }
     );
     obs.observe(el);
     return () => obs.disconnect();
@@ -55,6 +55,7 @@ export function useInViewport<T extends HTMLElement>(threshold = 0.16) {
 
 /**
  * Reference DS Motion 1: Word-by-word Gaussian blur-to-crisp reveal (frames 006, 029, 057, 075).
+ * Tuned in Round 2 for crisp fast-scroll legibility (~320ms settle, 22ms word stagger).
  */
 export function BlurRevealHeading({
   lines,
@@ -67,7 +68,7 @@ export function BlurRevealHeading({
   className?: string;
   dark?: boolean;
 }) {
-  const { ref, visible } = useInViewport<HTMLHeadingElement>(0.15);
+  const { ref, visible } = useInViewport<HTMLHeadingElement>(0.05);
   const reduced = usePrefersReducedMotion();
   const show = visible || reduced;
 
@@ -94,13 +95,13 @@ export function BlurRevealHeading({
                       reduced
                         ? undefined
                         : {
-                            opacity: show ? 1 : 0.16,
-                            filter: show ? "blur(0px)" : "blur(10px)",
-                            transform: show ? "translate3d(0,0,0)" : "translate3d(0,8px,0)",
+                            opacity: show ? 1 : 0.42,
+                            filter: show ? "blur(0px)" : "blur(4px)",
+                            transform: show ? "translate3d(0,0,0)" : "translate3d(0,5px,0)",
                             transitionProperty: "opacity, filter, transform",
-                            transitionDuration: "560ms",
+                            transitionDuration: "320ms",
                             transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
-                            transitionDelay: `${idx * 46}ms`,
+                            transitionDelay: `${idx * 22}ms`,
                           }
                     }
                   >
@@ -118,30 +119,32 @@ export function BlurRevealHeading({
 }
 
 /**
- * Reference DS Motion 2: Smooth typewriter lead with thin active caret `|` (frames 009, 017, 043, 077).
- * Reserves exact layout box via invisible twin text so CLS is strictly 0.000, and exposes full text for screen readers/tests.
+ * Reference DS Motion 2: Snappy typewriter lead with thin active caret `|` (frames 009, 017, 043, 077).
+ * Single-element inline rendering (0 duplicate innerText, 0.000 CLS) and instant swap on locale switch once revealed.
  */
 export function TypewriterLead({
   text,
   className = "",
   dark = false,
-  delayMs = 160,
+  delayMs = 20,
 }: {
   text: string;
   className?: string;
   dark?: boolean;
   delayMs?: number;
 }) {
-  const { ref, visible } = useInViewport<HTMLParagraphElement>(0.15);
+  const { ref, visible } = useInViewport<HTMLParagraphElement>(0.05);
   const reduced = usePrefersReducedMotion();
   const isInstant =
     reduced || (typeof window !== "undefined" && typeof IntersectionObserver === "undefined");
 
+  const hasRevealedOnceRef = useRef(isInstant);
   const [charCount, setCharCount] = useState(isInstant ? text.length : 0);
   const [typingActive, setTypingActive] = useState(false);
 
   useEffect(() => {
-    if (isInstant) {
+    if (isInstant || hasRevealedOnceRef.current) {
+      hasRevealedOnceRef.current = true;
       setCharCount(text.length);
       setTypingActive(false);
       return;
@@ -156,15 +159,16 @@ export function TypewriterLead({
 
     const startTimer = setTimeout(() => {
       let current = 0;
-      const step = Math.max(1, Math.ceil(text.length / 42));
+      const step = Math.max(2, Math.ceil(text.length / 14));
       frameTimer = setInterval(() => {
         current = Math.min(text.length, current + step);
         setCharCount(current);
         if (current >= text.length) {
+          hasRevealedOnceRef.current = true;
           if (frameTimer) clearInterval(frameTimer);
-          endTimer = setTimeout(() => setTypingActive(false), 320);
+          endTimer = setTimeout(() => setTypingActive(false), 180);
         }
-      }, 20);
+      }, 14);
     }, delayMs);
 
     return () => {
@@ -174,22 +178,23 @@ export function TypewriterLead({
     };
   }, [text, visible, isInstant, delayMs]);
 
+  const shownCount = hasRevealedOnceRef.current ? text.length : Math.min(charCount, text.length);
+
   return (
     <p
       ref={ref}
       aria-label={text}
-      className={`relative font-sans text-[15px] sm:text-[16px] leading-[1.55] font-medium ${
-        dark ? "text-white/72" : "text-[#464b56]"
+      className={`font-sans text-[15px] sm:text-[16px] leading-[1.55] font-medium ${
+        dark ? "text-white/75" : "text-[#464b56]"
       } ${className}`}
     >
-      <span className="sr-only">{text}</span>
-      <span aria-hidden="true" className="invisible block select-none">
-        {text}
-      </span>
-      <span aria-hidden="true" className="absolute inset-0 block">
-        {text.slice(0, charCount)}
-        {typingActive && <span className="hdn-caret" />}
-      </span>
+      <span>{text.slice(0, shownCount)}</span>
+      {typingActive && <span aria-hidden="true" className="hdn-caret" />}
+      {shownCount < text.length && (
+        <span aria-hidden="true" className="opacity-0 select-none">
+          {text.slice(shownCount)}
+        </span>
+      )}
     </p>
   );
 }

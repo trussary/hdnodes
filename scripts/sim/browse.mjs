@@ -90,7 +90,11 @@ async function runDaemon() {
           if (r.status() >= 400) logs.push(`[http ${r.status()}] ${r.url()}`);
         });
 
-        const startUrl = new URL(msg.start || "/", msg.base || BASE_DEFAULT).href;
+        let rawStart = msg.start || "/";
+        if (msg.locale === "en" && !rawStart.includes("lang=")) {
+          rawStart += (rawStart.includes("?") ? "&" : "?") + "lang=en";
+        }
+        const startUrl = new URL(rawStart, msg.base || BASE_DEFAULT).href;
         await page.goto(startUrl, { waitUntil: "networkidle", timeout: 20000 });
         await page.waitForTimeout(350);
 
