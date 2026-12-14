@@ -16,22 +16,22 @@ const RELEASE_ITEMS = [
   {
     id: "r4",
     version: "v2.4",
-    vi: "Bàn giao AI Workflow & Dashboard",
-    en: "AI Workflow & Admin Cutover",
+    vi: "AI Workflow & Admin",
+    en: "AI Workflow & Admin",
     meta: "Sprint 4",
   },
   {
     id: "r3",
     version: "v2.3",
-    vi: "Phân quyền & Bảo mật doanh nghiệp",
-    en: "Enterprise RBAC & Audit Log",
+    vi: "Phân quyền & Bảo mật",
+    en: "RBAC & Security",
     meta: "Sprint 3",
   },
   {
     id: "r2",
     version: "v2.2",
-    vi: "Design System & Core API",
-    en: "Design System & Core API",
+    vi: "Kiến trúc Core & API",
+    en: "Core System & API",
     meta: "Sprint 2",
   },
 ];
@@ -40,19 +40,19 @@ const DEPLOY_ROWS = [
   {
     id: "edge",
     vi: "Triển khai Zero-downtime",
-    en: "Zero-downtime Edge Deploy",
+    en: "Zero-downtime Deploy",
     stat: "18ms",
   },
   {
     id: "ci",
-    vi: "Kiểm thử tự động & Type-safe",
-    en: "Type-safe CI & Test Gate",
+    vi: "Kiểm thử tự động & CI",
+    en: "Automated CI & Tests",
     stat: "100%",
   },
   {
     id: "obs",
-    vi: "Giám sát & Sao lưu liên tục",
-    en: "24/7 Telemetry & Backups",
+    vi: "Giám sát & Sao lưu 24/7",
+    en: "24/7 Telemetry & Backup",
     stat: "SLA",
   },
 ];
@@ -74,6 +74,9 @@ export function CraftSplitMetrics() {
     lead: isVi
       ? "Kiến trúc chuẩn sản phẩm cho từng hệ thống phần mềm may đo."
       : "Every bespoke system shares the exact engineering bar of our own products.",
+    benchmark: isVi
+      ? "Đối chiếu từ dự án thực tế"
+      : "Measured across live HDNodes builds",
     row1: {
       meta: "Studio: HDNodes · Flagship: Brio · Stack: AI + Web",
       cards: [
@@ -85,7 +88,7 @@ export function CraftSplitMetrics() {
         },
         {
           id: "bespoke" as StackCardId,
-          title: isVi ? "Phần mềm may đo Doanh nghiệp" : "Enterprise Bespoke Software",
+          title: isVi ? "Phần mềm may đo" : "Bespoke Software",
           sub: isVi ? "Web · Mobile · Vận hành AI" : "Web · Mobile · AI Operations",
           variant: "violet" as const,
         },
@@ -161,7 +164,7 @@ export function CraftSplitMetrics() {
           {/* ROW 1: Visual Left (lg:col-span-6), Copy + Metric Right (lg:col-span-6) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-6">
-              <div className="hdn-obsidian-frame rounded-[30px] p-6 sm:p-8">
+              <div className="hdn-obsidian-frame rounded-[30px] p-5 sm:p-8">
                 {/* Top Metadata Bar */}
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-white/10">
                   <span className="inline-flex items-center gap-2 text-[11.5px] sm:text-[12.5px] font-semibold tracking-[-0.01em] text-white/75">
@@ -170,7 +173,7 @@ export function CraftSplitMetrics() {
                   </span>
                 </div>
 
-                {/* 3 Stacked Tactile Rounded Cards (frame_020) */}
+                {/* 3 Stacked Tactile Rounded Cards — Zero Truncation */}
                 <div className="space-y-3" role="group" aria-label="HDNodes engineering tracks">
                   {copy.row1.cards.map((card) => {
                     const selected = activeStack === card.id;
@@ -197,17 +200,17 @@ export function CraftSplitMetrics() {
                         type="button"
                         aria-pressed={selected}
                         onClick={() => setActiveStack(card.id)}
-                        className={`group w-full rounded-[20px] px-4 sm:px-5 py-4 flex items-center justify-between gap-3 text-left transition-all duration-200 cursor-pointer ${baseStyle} ${
+                        className={`group w-full rounded-[20px] px-4 sm:px-5 py-3.5 sm:py-4 flex items-center justify-between gap-3 text-left transition-all duration-200 cursor-pointer ${baseStyle} ${
                           selected
                             ? "ring-2 ring-[#a374ea]/70 -translate-y-[1px]"
                             : "opacity-95 hover:opacity-100 hover:-translate-y-[1px]"
                         }`}
                       >
                         <span className="min-w-0">
-                          <span className="block text-[15px] sm:text-[16px] font-bold tracking-[-0.02em] truncate">
+                          <span className="block text-[15px] sm:text-[16px] font-bold tracking-[-0.02em] leading-snug">
                             {card.title}
                           </span>
-                          <span className={`block mt-0.5 text-[12px] font-medium truncate ${subTextStyle}`}>
+                          <span className={`block mt-0.5 text-[12px] font-medium leading-snug ${subTextStyle}`}>
                             {card.sub}
                           </span>
                         </span>
@@ -235,17 +238,22 @@ export function CraftSplitMetrics() {
                 {copy.row1.desc}
               </p>
 
-              {/* Hairlined Bottom Metric Block */}
-              <div className="mt-7 border-y border-[#15171c]/[0.07] py-5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                <AnimatedCounter
-                  value={2.5}
-                  decimals={1}
-                  suffix="×"
-                  className="text-[#5c2e92] text-[44px] sm:text-[52px] font-bold leading-none tracking-[-0.04em]"
-                />
-                <span className="text-[14px] sm:text-[15px] font-semibold text-[#464b56]">
-                  {copy.row1.metricLabel}
-                </span>
+              {/* Hairlined Bottom Metric Block + Benchmark Anchor */}
+              <div className="mt-7 border-y border-[#15171c]/[0.07] py-5">
+                <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                  <AnimatedCounter
+                    value={2.5}
+                    decimals={1}
+                    suffix="×"
+                    className="text-[#5c2e92] text-[44px] sm:text-[52px] font-bold leading-none tracking-[-0.04em]"
+                  />
+                  <span className="text-[14px] sm:text-[15px] font-semibold text-[#464b56]">
+                    {copy.row1.metricLabel}
+                  </span>
+                </div>
+                <p className="mt-2 text-[12px] font-medium text-[#5f6571]">
+                  {copy.benchmark}
+                </p>
               </div>
             </div>
           </div>
@@ -264,21 +272,26 @@ export function CraftSplitMetrics() {
                 {copy.row2.desc}
               </p>
 
-              {/* Hairlined Bottom Metric Block */}
-              <div className="mt-7 border-y border-[#15171c]/[0.07] py-5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                <AnimatedCounter
-                  value={100}
-                  suffix="%"
-                  className="text-[#5c2e92] text-[44px] sm:text-[52px] font-bold leading-none tracking-[-0.04em]"
-                />
-                <span className="text-[14px] sm:text-[15px] font-semibold text-[#464b56]">
-                  {copy.row2.metricLabel}
-                </span>
+              {/* Hairlined Bottom Metric Block + Benchmark Anchor */}
+              <div className="mt-7 border-y border-[#15171c]/[0.07] py-5">
+                <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                  <AnimatedCounter
+                    value={100}
+                    suffix="%"
+                    className="text-[#5c2e92] text-[44px] sm:text-[52px] font-bold leading-none tracking-[-0.04em]"
+                  />
+                  <span className="text-[14px] sm:text-[15px] font-semibold text-[#464b56]">
+                    {copy.row2.metricLabel}
+                  </span>
+                </div>
+                <p className="mt-2 text-[12px] font-medium text-[#5f6571]">
+                  {copy.benchmark}
+                </p>
               </div>
             </div>
 
             <div className="lg:col-span-6 order-1 lg:order-2">
-              <div className="hdn-cushion-violet hdn-grid-overlay rounded-[30px] p-6 sm:p-8">
+              <div className="hdn-cushion-violet hdn-grid-overlay rounded-[30px] p-5 sm:p-8">
                 {/* Dark Obsidian Segmented Sprint Pill */}
                 <div className="rounded-[18px] bg-gradient-to-b from-[#252430] to-[#14131a] p-4 border border-white/15 shadow-[0_14px_28px_-10px_rgba(19,19,24,0.5)]">
                   <div className="flex items-center justify-between gap-2 text-white">
@@ -314,7 +327,7 @@ export function CraftSplitMetrics() {
                   </div>
                 </div>
 
-                {/* Crisp .hdn-widget-float "Recent releases" Card (frame_023) */}
+                {/* Crisp .hdn-widget-float "Recent releases" Card — Zero Truncation */}
                 <div className="mt-4 hdn-widget-float rounded-[22px] p-4 sm:p-5 bg-white text-[#15171c]">
                   <div className="flex items-center justify-between gap-3 pb-3.5 border-b border-[#15171c]/[0.06]">
                     <div>
@@ -345,17 +358,17 @@ export function CraftSplitMetrics() {
                           key={rel.id}
                           type="button"
                           onClick={() => setActiveReleaseIdx(idx)}
-                          className={`w-full flex items-center justify-between gap-2.5 px-3 py-2 rounded-[12px] text-left transition-colors cursor-pointer ${
+                          className={`w-full flex items-center justify-between gap-2.5 px-2.5 sm:px-3 py-2 rounded-[12px] text-left transition-colors cursor-pointer ${
                             active
                               ? "bg-[#f4effc] ring-1 ring-[#5c2e92]/20"
                               : "bg-[#faf9fc] hover:bg-[#f4f2f9]"
                           }`}
                         >
-                          <span className="flex items-center gap-2.5 min-w-0">
+                          <span className="flex items-center gap-2 min-w-0">
                             <span className="px-2 py-0.5 rounded-md bg-[#15171c] text-white text-[11px] font-bold tabular-nums shrink-0">
                               {rel.version}
                             </span>
-                            <span className="text-[12.5px] sm:text-[13px] font-semibold text-[#15171c] truncate">
+                            <span className="text-[12.5px] sm:text-[13px] font-semibold text-[#15171c] leading-snug">
                               {isVi ? rel.vi : rel.en}
                             </span>
                           </span>
@@ -374,9 +387,9 @@ export function CraftSplitMetrics() {
           {/* ROW 3: Visual Left (lg:col-span-6), Copy + Metric Right (lg:col-span-6) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-6">
-              <div className="hdn-obsidian-frame rounded-[30px] p-6 sm:p-8">
+              <div className="hdn-obsidian-frame rounded-[30px] p-5 sm:p-8">
                 {/* Crisp White Reliability Card (frame_026) */}
-                <div className="hdn-widget-float rounded-[22px] p-5 sm:p-6 bg-white text-[#15171c]">
+                <div className="hdn-widget-float rounded-[22px] p-4 sm:p-6 bg-white text-[#15171c]">
                   <div className="flex items-center justify-between gap-3">
                     <div>
                       <span className="text-[15.5px] font-bold tracking-[-0.02em] text-[#15171c] block">
@@ -417,7 +430,7 @@ export function CraftSplitMetrics() {
                     </div>
                   </div>
 
-                  {/* 3 Clean Deploy Rows */}
+                  {/* 3 Clean Deploy Rows — Zero Truncation */}
                   <div className="mt-4 pt-3.5 border-t border-[#15171c]/[0.06] space-y-2">
                     {DEPLOY_ROWS.map((row) => (
                       <div
@@ -428,7 +441,7 @@ export function CraftSplitMetrics() {
                           <span className="w-5 h-5 rounded-full bg-[#eafaf1] text-[#177e4b] inline-flex items-center justify-center shrink-0">
                             <Check className="w-3 h-3 stroke-[2.7]" />
                           </span>
-                          <span className="text-[12.5px] sm:text-[13px] font-semibold text-[#15171c] truncate">
+                          <span className="text-[12.5px] sm:text-[13px] font-semibold text-[#15171c] leading-snug">
                             {isVi ? row.vi : row.en}
                           </span>
                         </span>
@@ -454,16 +467,21 @@ export function CraftSplitMetrics() {
                 {copy.row3.desc}
               </p>
 
-              {/* Hairlined Bottom Metric Block */}
-              <div className="mt-7 border-y border-[#15171c]/[0.07] py-5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                <AnimatedCounter
-                  value={40}
-                  suffix="%"
-                  className="text-[#5c2e92] text-[44px] sm:text-[52px] font-bold leading-none tracking-[-0.04em]"
-                />
-                <span className="text-[14px] sm:text-[15px] font-semibold text-[#464b56]">
-                  {copy.row3.metricLabel}
-                </span>
+              {/* Hairlined Bottom Metric Block + Benchmark Anchor */}
+              <div className="mt-7 border-y border-[#15171c]/[0.07] py-5">
+                <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                  <AnimatedCounter
+                    value={40}
+                    suffix="%"
+                    className="text-[#5c2e92] text-[44px] sm:text-[52px] font-bold leading-none tracking-[-0.04em]"
+                  />
+                  <span className="text-[14px] sm:text-[15px] font-semibold text-[#464b56]">
+                    {copy.row3.metricLabel}
+                  </span>
+                </div>
+                <p className="mt-2 text-[12px] font-medium text-[#5f6571]">
+                  {copy.benchmark}
+                </p>
               </div>
 
               {/* Subtle Trigger to openInquiry("bespoke") */}

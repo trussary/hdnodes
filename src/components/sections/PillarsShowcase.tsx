@@ -61,26 +61,26 @@ interface LabNodeRow {
 const LAB_PIPELINE: LabNodeRow[] = [
   {
     id: "brio",
-    label: "Brio Class — Live",
-    badge: { vi: "Đang vận hành", en: "Production" },
+    label: "Brio Class",
+    badge: { vi: "Live", en: "Live" },
     kind: "check",
   },
   {
     id: "nodeflow",
-    label: "NodeFlow AI — In Lab",
-    badge: { vi: "Thử nghiệm", en: "R&D Stage" },
+    label: "NodeFlow AI",
+    badge: { vi: "Đang ươm", en: "In Lab" },
     kind: "spark",
   },
   {
-    id: "coreds",
-    label: "Core DS v2 — Shared",
-    badge: { vi: "Hệ nền chung", en: "Design System" },
+    id: "coreui",
+    label: "Core UI Kit",
+    badge: { vi: "Dùng chung", en: "Shared" },
     kind: "check",
   },
   {
     id: "nextsaas",
-    label: "Next SaaS — 2027",
-    badge: { vi: "Lộ trình mới", en: "Pipeline" },
+    label: "Next SaaS",
+    badge: { vi: "2027", en: "2027" },
     kind: "spark",
   },
 ];
@@ -134,8 +134,8 @@ export function PillarsShowcase() {
         ? "Kiến trúc gọn, demo ngay tuần này"
         : "Clean architecture, live demo this week",
       milestone: isVi
-        ? "✓ Bàn giao Sprint Production"
-        : "✓ Production Sprint Delivered",
+        ? "✓ Bàn giao Sprint đúng hạn"
+        : "✓ Production Sprint Ready",
       milestoneCta: isVi ? "Đặt lịch" : "Scope",
       title: isVi ? "Phần mềm may đo" : "Bespoke Software",
       desc: isVi
@@ -176,8 +176,8 @@ export function PillarsShowcase() {
         {/* 3-Column Interactive Showcase Grid */}
         <div className="mt-12 sm:mt-16 grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* CARD 1: Brio Class (Owned Flagship Product) */}
-          <article className="hdn-card-soft rounded-[26px] p-7 border border-[#15171c]/[0.06] flex flex-col justify-between transition-shadow duration-300 hover:shadow-[0_24px_48px_-20px_rgba(92,46,146,0.14)]">
-            <div className="min-h-[250px] rounded-[20px] bg-[#f3f1f9]/75 border border-[#5c2e92]/[0.07] p-3.5 sm:p-4 flex flex-col justify-center">
+          <article className="hdn-card-soft rounded-[26px] p-6 sm:p-7 border border-[#15171c]/[0.06] flex flex-col justify-between transition-shadow duration-300 hover:shadow-[0_24px_48px_-20px_rgba(92,46,146,0.14)]">
+            <div className="min-h-[250px] rounded-[20px] bg-[#f3f1f9]/75 border border-[#5c2e92]/[0.07] p-3 sm:p-3.5 flex flex-col justify-center">
               <div className="hdn-widget-float rounded-[18px] p-3.5 sm:p-4">
                 {/* Authentic Brio Header */}
                 <div className="flex items-center justify-between gap-2.5 pb-3 border-b border-[#15171c]/[0.06]">
@@ -193,7 +193,7 @@ export function PillarsShowcase() {
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
-                        <span className="font-bold text-[14.5px] tracking-[-0.02em] text-[#15171c] truncate">
+                        <span className="font-bold text-[14.5px] tracking-[-0.02em] text-[#15171c] leading-snug">
                           Brio Class
                         </span>
                       </div>
@@ -236,10 +236,10 @@ export function PillarsShowcase() {
                             <BrioRowIcon kind={row.icon} />
                           </GlossyIcon>
                           <span className="min-w-0">
-                            <span className="block text-[13px] font-bold tracking-[-0.015em] text-[#15171c] truncate">
+                            <span className="block text-[13px] font-bold tracking-[-0.015em] text-[#15171c] leading-snug">
                               {row.title}
                             </span>
-                            <span className="block text-[11px] font-medium text-[#5f6571] truncate">
+                            <span className="block text-[11px] font-medium text-[#5f6571] leading-snug">
                               {isVi ? row.tag.vi : row.tag.en}
                             </span>
                           </span>
@@ -281,34 +281,35 @@ export function PillarsShowcase() {
           </article>
 
           {/* CARD 2: Hệ sản phẩm tiếp nối / Multi-Product Lab */}
-          <article className="hdn-card-soft rounded-[26px] p-7 border border-[#15171c]/[0.06] flex flex-col justify-between transition-shadow duration-300 hover:shadow-[0_24px_48px_-20px_rgba(92,46,146,0.14)]">
-            <div className="min-h-[250px] rounded-[20px] bg-[#f3f1f9]/75 border border-[#5c2e92]/[0.07] p-3.5 sm:p-4 pb-6 relative flex flex-col justify-start">
-              <div className="hdn-widget-float rounded-[18px] p-3.5 sm:p-4">
+          <article className="hdn-card-soft rounded-[26px] p-6 sm:p-7 border border-[#15171c]/[0.06] flex flex-col justify-between transition-shadow duration-300 hover:shadow-[0_24px_48px_-20px_rgba(92,46,146,0.14)]">
+            <div className="min-h-[250px] rounded-[20px] bg-[#f3f1f9]/75 border border-[#5c2e92]/[0.07] p-3 sm:p-3.5 flex flex-col justify-between gap-2.5">
+              <div className="hdn-widget-float rounded-[18px] p-3.5">
                 {/* Mini Studio Nodes Thumbnail Header */}
                 <div className="flex items-center justify-between gap-2 pb-2.5 mb-2 border-b border-[#15171c]/[0.06]">
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-8 h-8 rounded-[9px] overflow-hidden ring-1 ring-[#15171c]/10 shrink-0">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <div className="w-7 h-7 rounded-[8px] overflow-hidden ring-1 ring-[#15171c]/10 shrink-0">
                       <Image
                         src="/images/studio-nodes.jpg"
                         alt="HDNodes Product Lab crystal lattice"
-                        width={32}
-                        height={32}
-                        className="w-8 h-8 object-cover"
+                        width={28}
+                        height={28}
+                        className="w-7 h-7 object-cover"
                       />
                     </div>
-                    <span className="text-[12.5px] font-bold tracking-[-0.015em] text-[#15171c] truncate">
+                    <span className="text-[12.5px] font-bold tracking-[-0.015em] text-[#15171c] leading-snug">
                       {copy.card2.header}
                     </span>
                   </div>
-                  <span className="text-[11px] font-semibold tabular-nums px-2 py-0.5 rounded-full bg-[#f2ecfa] text-[#5c2e92]">
+                  <span className="text-[11px] font-semibold tabular-nums px-2 py-0.5 rounded-full bg-[#f2ecfa] text-[#5c2e92] shrink-0">
                     {copy.card2.count}
                   </span>
                 </div>
 
-                {/* 4 Pipeline Rows */}
-                <div className="space-y-1.5" role="group" aria-label="HDNodes product pipeline">
+                {/* 4 Pipeline Rows — Crisp Left Name + Compact Right Tag, Zero Truncation */}
+                <div className="space-y-1" role="group" aria-label="HDNodes product pipeline">
                   {LAB_PIPELINE.map((node) => {
                     const active = activeLabNode === node.id;
+                    const isLive = node.id === "brio";
                     return (
                       <button
                         key={node.id}
@@ -324,23 +325,29 @@ export function PillarsShowcase() {
                             : "hover:bg-[#f7f6fb]"
                         }`}
                       >
-                        <span className="flex items-center gap-2.5 min-w-0">
+                        <span className="flex items-center gap-2 min-w-0">
                           <span
-                            className={`w-6 h-6 rounded-full shrink-0 inline-flex items-center justify-center text-white transition-colors ${
+                            className={`w-5 h-5 rounded-full shrink-0 inline-flex items-center justify-center text-white transition-colors ${
                               active ? "bg-[#5c2e92]" : "bg-[#15171c]"
                             }`}
                           >
                             {node.kind === "check" ? (
-                              <Check className="w-3.5 h-3.5 stroke-[2.6]" />
+                              <Check className="w-3 h-3 stroke-[2.7]" />
                             ) : (
-                              <Sparkles className="w-3 h-3 stroke-[2.3]" />
+                              <Sparkles className="w-2.5 h-2.5 stroke-[2.3]" />
                             )}
                           </span>
-                          <span className="text-[12.5px] font-semibold tracking-[-0.015em] text-[#15171c] truncate">
+                          <span className="text-[12.5px] font-semibold tracking-[-0.015em] text-[#15171c] leading-snug">
                             {node.label}
                           </span>
                         </span>
-                        <span className="text-[10.5px] font-semibold text-[#5f6571] shrink-0">
+                        <span
+                          className={`text-[10.5px] font-semibold px-2 py-0.5 rounded-full shrink-0 tabular-nums ${
+                            isLive
+                              ? "bg-[#eafaf1] text-[#146c40]"
+                              : "bg-[#f4f2f8] text-[#5f6571]"
+                          }`}
+                        >
                           {isVi ? node.badge.vi : node.badge.en}
                         </span>
                       </button>
@@ -349,20 +356,22 @@ export function PillarsShowcase() {
                 </div>
               </div>
 
-              {/* Overlapping Dark Keycap Floating Pill (bottom-right, matching frame_012 "Confirm stage ✓") */}
-              <button
-                type="button"
-                onClick={handleConfirmLab}
-                className="absolute bottom-2 right-2.5 inline-flex items-center gap-2.5 h-[38px] pl-3.5 pr-[4px] rounded-[11px] bg-gradient-to-b from-[#272730] to-[#131318] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_12px_24px_-6px_rgba(21,23,28,0.45)] hover:from-[#302f3c] hover:to-[#181720] active:scale-[0.98] transition-all cursor-pointer"
-              >
-                <span className="text-[12.5px] font-semibold tracking-[-0.01em] whitespace-nowrap">
-                  {copy.card2.pillBtn}
-                  {labConfirmed ? ` · ${copy.card2.pillConfirmed}` : ""}
-                </span>
-                <span className="w-[29px] h-[29px] rounded-[8px] inline-flex items-center justify-center bg-gradient-to-br from-[#a87bf0] via-[#753fbd] to-[#5c2e92] text-white shadow-[inset_0_1.5px_1.5px_rgba(255,255,255,0.55),inset_0_-2px_3px_rgba(29,12,62,0.4)]">
-                  <Check className="w-3.5 h-3.5 stroke-[2.7]" />
-                </span>
-              </button>
+              {/* Docked Bottom-Right Dark Keycap Floating Pill (Zero Row-4 Overlap) */}
+              <div className="flex justify-end">
+                <button
+                  type="button"
+                  onClick={handleConfirmLab}
+                  className="inline-flex items-center gap-2 h-[36px] pl-3.5 pr-[4px] rounded-[11px] bg-gradient-to-b from-[#272730] to-[#131318] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_10px_22px_-6px_rgba(21,23,28,0.42)] hover:from-[#302f3c] hover:to-[#181720] active:scale-[0.98] transition-all cursor-pointer"
+                >
+                  <span className="text-[12px] font-semibold tracking-[-0.01em] whitespace-nowrap">
+                    {copy.card2.pillBtn}
+                    {labConfirmed ? ` · ${copy.card2.pillConfirmed}` : ""}
+                  </span>
+                  <span className="w-[28px] h-[28px] rounded-[7.5px] inline-flex items-center justify-center bg-gradient-to-br from-[#a87bf0] via-[#753fbd] to-[#5c2e92] text-white shadow-[inset_0_1.5px_1.5px_rgba(255,255,255,0.55),inset_0_-2px_3px_rgba(29,12,62,0.4)]">
+                    <Check className="w-3.5 h-3.5 stroke-[2.7]" />
+                  </span>
+                </button>
+              </div>
             </div>
 
             {/* Bottom Title + 1-line Description */}
@@ -378,20 +387,20 @@ export function PillarsShowcase() {
 
           {/* CARD 3: Phần mềm may đo / Bespoke Software */}
           <article
-            className={`hdn-card-soft rounded-[26px] p-7 border flex flex-col justify-between transition-all duration-300 hover:shadow-[0_24px_48px_-20px_rgba(92,46,146,0.14)] ${
+            className={`hdn-card-soft rounded-[26px] p-6 sm:p-7 border flex flex-col justify-between transition-all duration-300 hover:shadow-[0_24px_48px_-20px_rgba(92,46,146,0.14)] ${
               heroFocus === "bespoke"
                 ? "border-[#8655c8]/45 ring-2 ring-[#8655c8]/20"
                 : "border-[#15171c]/[0.06]"
             }`}
           >
-            <div className="min-h-[250px] rounded-[20px] bg-[#f3f1f9]/75 border border-[#5c2e92]/[0.07] p-3.5 sm:p-4 flex flex-col justify-between gap-2.5">
+            <div className="min-h-[250px] rounded-[20px] bg-[#f3f1f9]/75 border border-[#5c2e92]/[0.07] p-3 sm:p-3.5 flex flex-col justify-between gap-2.5">
               {/* Client White Floating Message Bubble */}
-              <div className="self-start max-w-[90%] hdn-widget-float rounded-[17px] rounded-bl-[5px] px-3.5 py-2.5">
+              <div className="self-start max-w-[92%] hdn-widget-float rounded-[17px] rounded-bl-[5px] px-3.5 py-2.5">
                 <span className="flex items-center gap-1.5 text-[10.5px] font-semibold text-[#5f6571]">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#ffc10f]" />
                   {copy.card3.clientTag}
                 </span>
-                <p className="mt-1 text-[13px] font-bold tracking-[-0.015em] text-[#15171c]">
+                <p className="mt-1 text-[13px] font-bold tracking-[-0.015em] text-[#15171c] leading-snug">
                   “{copy.card3.clientMsg}”
                 </p>
               </div>
@@ -408,18 +417,18 @@ export function PillarsShowcase() {
                   />
                   {copy.card3.founderTag}
                 </span>
-                <p className="mt-1 text-[13px] font-bold tracking-[-0.015em] text-white">
+                <p className="mt-1 text-[13px] font-bold tracking-[-0.015em] text-white leading-snug">
                   “{copy.card3.founderMsg}”
                 </p>
               </div>
 
-              {/* Crisp White Completed Milestone Card */}
+              {/* Crisp White Completed Milestone Card — Zero Truncation */}
               <button
                 type="button"
                 onClick={() => openInquiry("bespoke")}
-                className="w-full hdn-widget-float rounded-[15px] px-3.5 py-2.5 flex items-center justify-between gap-2 text-left hover:bg-[#fcfaff] active:scale-[0.99] transition-all cursor-pointer group"
+                className="w-full hdn-widget-float rounded-[15px] px-3 py-2.5 flex items-center justify-between gap-2 text-left hover:bg-[#fcfaff] active:scale-[0.99] transition-all cursor-pointer group"
               >
-                <span className="text-[12.5px] font-bold tracking-[-0.015em] text-[#15171c] truncate">
+                <span className="text-[12px] font-bold tracking-[-0.015em] text-[#15171c] leading-snug">
                   {copy.card3.milestone}
                 </span>
                 <span className="shrink-0 inline-flex items-center gap-1 text-[11px] font-bold text-[#5c2e92] bg-[#f2ecfa] px-2.5 py-1 rounded-full group-hover:bg-[#5c2e92] group-hover:text-white transition-colors">

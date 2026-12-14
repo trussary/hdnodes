@@ -22,7 +22,7 @@ function TestHarness() {
 }
 
 describe("PillarsShowcase & CraftSplitMetrics (Track T2)", () => {
-  it("renders Vietnamese (default) dual-pillar showcase, Brio Class link, future products, and bespoke bubbles", () => {
+  it("renders Vietnamese (default) dual-pillar showcase, Brio Class link, crisp roadmap labels, and bespoke bubbles with zero truncation", () => {
     const { container } = render(
       <SiteProvider initialLocale="vi">
         <PillarsShowcase />
@@ -31,6 +31,7 @@ describe("PillarsShowcase & CraftSplitMetrics (Track T2)", () => {
 
     const section = container.querySelector("section#products");
     expect(section).not.toBeNull();
+    expect(container.querySelectorAll(".truncate").length).toBe(0);
 
     expect(screen.getByText("Năng lực cốt lõi")).toBeTruthy();
     expect(screen.getByText("Hệ sản phẩm tiếp nối")).toBeTruthy();
@@ -49,19 +50,28 @@ describe("PillarsShowcase & CraftSplitMetrics (Track T2)", () => {
     expect(screen.getByText("AI Teacher Draft")).toBeTruthy();
     expect(screen.getByText("Skill Profile")).toBeTruthy();
 
-    // Verify Multi-Product Lab pipeline rows
-    expect(screen.getByText("Brio Class — Live")).toBeTruthy();
-    expect(screen.getByText("NodeFlow AI — In Lab")).toBeTruthy();
-    expect(screen.getByText("Core DS v2 — Shared")).toBeTruthy();
-    expect(screen.getByText("Next SaaS — 2027")).toBeTruthy();
+    // Verify Multi-Product Lab crisp non-truncated pipeline rows & tags
+    expect(screen.getByText("NodeFlow AI")).toBeTruthy();
+    expect(screen.getByText("Đang ươm")).toBeTruthy();
+    expect(screen.getByText("Core UI Kit")).toBeTruthy();
+    expect(screen.getByText("Dùng chung")).toBeTruthy();
+    expect(screen.getByText("Next SaaS")).toBeTruthy();
+    expect(screen.getByText("2027")).toBeTruthy();
 
-    // Verify Bespoke Software founder-client dialogue & milestone
+    // Verify HDNodes Lab pill sits in its own docked slot outside the pipeline group
+    const pipelineGroup = screen.getByRole("group", {
+      name: "HDNodes product pipeline",
+    });
+    const labBtn = screen.getByRole("button", { name: /^HDNodes Lab$/i });
+    expect(pipelineGroup.contains(labBtn)).toBe(false);
+
+    // Verify Bespoke Software founder-client dialogue & crisp sprint delivery pill
     expect(screen.getByText(/Cần hệ thống vận hành & AI riêng/)).toBeTruthy();
     expect(screen.getByText(/Kiến trúc gọn, demo ngay tuần này/)).toBeTruthy();
-    expect(screen.getByText(/✓ Bàn giao Sprint Production/)).toBeTruthy();
+    expect(screen.getByText("✓ Bàn giao Sprint đúng hạn")).toBeTruthy();
   });
 
-  it("renders alternating split feature rows and animated metric counters in Vietnamese and English", () => {
+  it("renders alternating split rows, metric benchmark anchors, and zero-truncation labels in VI and EN", () => {
     const { container } = render(
       <SiteProvider initialLocale="vi">
         <TestHarness />
@@ -69,23 +79,35 @@ describe("PillarsShowcase & CraftSplitMetrics (Track T2)", () => {
     );
 
     expect(container.querySelector("section#bespoke")).not.toBeNull();
+    expect(container.querySelectorAll(".truncate").length).toBe(0);
     expect(screen.getByText("Chuẩn mực kỹ thuật")).toBeTruthy();
     expect(
       screen.getByText("Studio: HDNodes · Flagship: Brio · Stack: AI + Web")
     ).toBeTruthy();
 
-    // Animated counters render exact target numerals in JSDOM
+    // Concise release row titles (no truncation)
+    expect(screen.getByText("AI Workflow & Admin")).toBeTruthy();
+    expect(screen.getByText("Phân quyền & Bảo mật")).toBeTruthy();
+    expect(screen.getByText("Kiến trúc Core & API")).toBeTruthy();
+
+    // Animated counters & VI benchmark captions
     expect(screen.getByText("2.5×")).toBeTruthy();
     expect(screen.getAllByText("100%").length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText("99.9%")).toBeTruthy();
     expect(screen.getByText("40%")).toBeTruthy();
+    expect(
+      screen.getAllByText("Đối chiếu từ dự án thực tế").length
+    ).toBe(3);
 
-    // Switch to English and verify all copy updates cleanly
+    // Switch to English and verify all copy + benchmark captions update cleanly
     fireEvent.click(screen.getByTestId("toggle-locale"));
 
+    expect(container.querySelectorAll(".truncate").length).toBe(0);
     expect(screen.getByText("Core pillars")).toBeTruthy();
     expect(screen.getByText("Multi-Product Lab")).toBeTruthy();
-    expect(screen.getByText("Bespoke Software")).toBeTruthy();
+    expect(screen.getByText("In Lab")).toBeTruthy();
+    expect(screen.getByText("Shared")).toBeTruthy();
+    expect(screen.getByText("✓ Production Sprint Ready")).toBeTruthy();
     expect(screen.getByText("Product craft")).toBeTruthy();
     expect(screen.getByText("Tailored, zero bloat")).toBeTruthy();
     expect(screen.getByText("Sprint milestones 4/4")).toBeTruthy();
@@ -93,6 +115,9 @@ describe("PillarsShowcase & CraftSplitMetrics (Track T2)", () => {
     expect(screen.getByText("System Reliability")).toBeTruthy();
     expect(screen.getByText("Built to scale")).toBeTruthy();
     expect(screen.getByText("lower operational overhead")).toBeTruthy();
+    expect(
+      screen.getAllByText("Measured across live HDNodes builds").length
+    ).toBe(3);
   });
 
   it("supports interactive widget states and triggers bespoke inquiry modal", () => {
