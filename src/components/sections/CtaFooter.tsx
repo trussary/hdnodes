@@ -147,15 +147,19 @@ export function CtaFooter() {
             <a
               href="#"
               aria-label="HDNodes Home"
-              className="inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8655c8] rounded-lg"
+              className="inline-flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8655c8] rounded-lg"
             >
               <Image
-                src="/brand/hdnodes-logo.svg"
-                alt="HDNodes"
-                width={138}
-                height={30}
-                className="h-[30px] w-auto"
+                src="/brand/hdnodes-mark.png"
+                alt=""
+                aria-hidden="true"
+                width={32}
+                height={32}
+                className="h-[30px] w-[30px] rounded-[8.5px] ring-1 ring-[#5c2e92]/15 shadow-[0_2px_8px_rgba(92,46,146,0.2)] object-cover"
               />
+              <span className="text-[19.5px] font-extrabold tracking-[-0.04em] text-[#15171c] leading-none">
+                HDNodes
+              </span>
             </a>
 
             <p className="mt-4 text-[14.5px] sm:text-[15px] leading-[1.55] font-semibold text-[#15171c] max-w-[390px]">

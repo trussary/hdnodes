@@ -409,11 +409,11 @@ export function PillarsShowcase() {
               <div className="self-end max-w-[92%] hdn-cushion-violet rounded-[17px] rounded-br-[5px] px-3.5 py-2.5 text-white">
                 <span className="flex items-center gap-1.5 text-[10.5px] font-semibold text-white/85">
                   <Image
-                    src="/brand/hdnodes-mark.svg"
+                    src="/brand/hdnodes-mark.png"
                     alt="HDNodes mark"
-                    width={15}
-                    height={15}
-                    className="w-[15px] h-[15px] rounded-[4px]"
+                    width={16}
+                    height={16}
+                    className="w-[16px] h-[16px] rounded-[4.5px] object-cover"
                   />
                   {copy.card3.founderTag}
                 </span>

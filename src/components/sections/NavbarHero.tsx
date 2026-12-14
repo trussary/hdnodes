@@ -168,17 +168,20 @@ export function NavbarHero() {
           <a
             href="#top"
             aria-label="HDNodes"
-            className="inline-flex items-center shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8655c8] focus-visible:ring-offset-2"
+            className="inline-flex items-center gap-2.5 shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8655c8] focus-visible:ring-offset-2"
           >
             <Image
-              src="/brand/hdnodes-logo.svg"
-              alt="HDNodes"
-              width={148}
-              height={32}
+              src="/brand/hdnodes-mark.png"
+              alt=""
+              aria-hidden="true"
+              width={34}
+              height={34}
               priority
-              unoptimized
-              className="h-[29px] sm:h-[33px] w-auto"
+              className="h-[30px] w-[30px] sm:h-[34px] sm:w-[34px] rounded-[9px] ring-1 ring-[#5c2e92]/15 shadow-[0_2px_8px_rgba(92,46,146,0.22)] object-cover"
             />
+            <span className="text-[20px] sm:text-[21.5px] font-extrabold tracking-[-0.04em] text-[#15171c] leading-none">
+              HDNodes
+            </span>
           </a>
 
           {/* Centered Desktop Anchor Links */}

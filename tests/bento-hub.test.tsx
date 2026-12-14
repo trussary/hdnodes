@@ -158,7 +158,7 @@ describe("Track T3 — DarkBentoGrid & HubConvergence", () => {
     expect(screen.getByText("HDNodes")).toBeDefined();
     expect(screen.getByText("Lõi công nghệ HDNodes")).toBeDefined();
     const markImg = screen.getByAltText("HDNodes emblem");
-    expect(markImg.getAttribute("src")).toContain("hdnodes-mark.svg");
+    expect(markImg.getAttribute("src")).toContain("hdnodes-mark.png");
 
     // Animated dashed SVG connectors
     const dashFlowPaths = container.querySelectorAll("svg .hdn-dash-flow");

@@ -286,11 +286,11 @@ export function HubConvergence() {
                   className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-white/20 to-transparent"
                 />
                 <Image
-                  src="/brand/hdnodes-mark.svg"
+                  src="/brand/hdnodes-mark.png"
                   alt="HDNodes emblem"
                   width={48}
                   height={48}
-                  className="relative z-10 w-11 h-11 sm:w-12 sm:h-12 rounded-[13px] ring-1 ring-white/35 shadow-[0_6px_16px_rgba(24,9,56,0.34)]"
+                  className="relative z-10 w-11 h-11 sm:w-12 sm:h-12 rounded-[13px] ring-1 ring-white/35 shadow-[0_6px_16px_rgba(24,9,56,0.34)] object-cover"
                 />
                 <span className="relative z-10 text-[17px] sm:text-[18.5px] font-extrabold tracking-[-0.035em] text-white leading-none drop-shadow-[0_2px_8px_rgba(24,9,56,0.35)]">
                   HDNodes

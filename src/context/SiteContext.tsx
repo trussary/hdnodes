@@ -1,8 +1,9 @@
 "use client";
 
 import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { resolveLocaleFromHost, type Locale } from "@/lib/locale";
 
-export type Locale = "vi" | "en";
+export type { Locale };
 export type InquiryTopic = "bespoke" | "product" | "brio";
 
 interface SiteContextValue {
@@ -47,11 +48,20 @@ export function SiteProvider({
       document.documentElement.lang = saved;
       return;
     }
-    if (window.location.hostname.endsWith("hdnodes.com")) {
-      setLocaleState("en");
-      document.documentElement.lang = "en";
+    const hostname = window.location.hostname.toLowerCase();
+    if (
+      hostname === "hdnodes.com" ||
+      hostname.endsWith(".hdnodes.com") ||
+      hostname === "hdnodes.vn" ||
+      hostname.endsWith(".hdnodes.vn")
+    ) {
+      const hostLocale = resolveLocaleFromHost(hostname);
+      setLocaleState(hostLocale);
+      document.documentElement.lang = hostLocale;
+      return;
     }
-  }, []);
+    document.documentElement.lang = initialLocale;
+  }, [initialLocale]);
 
   const setLocale = useCallback((next: Locale) => {
     setLocaleState(next);
