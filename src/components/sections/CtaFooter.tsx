@@ -2,6 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { useSite } from "@/context/SiteContext";
 import { KeycapButton } from "@/components/ds/Primitives";
 
@@ -28,20 +29,17 @@ const FOOTER_COLUMNS: FooterColumn[] = [
       {
         labelVi: "Brio Class",
         labelEn: "Brio Class",
-        href: "https://brioclass.com",
-        external: true,
+        href: "/brio-class",
       },
       {
         labelVi: "VGEO",
         labelEn: "VGEO",
-        href: "https://vgeo.hdnodes.com/en",
-        hrefVi: "https://vgeo.hdnodes.vn/vi",
-        hrefEn: "https://vgeo.hdnodes.com/en",
+        href: "/vgeo",
       },
       {
         labelVi: "HDNodes Lab",
         labelEn: "HDNodes Lab",
-        href: "#products",
+        href: "/#products",
       },
     ],
   },
@@ -52,12 +50,12 @@ const FOOTER_COLUMNS: FooterColumn[] = [
       {
         labelVi: "Phần mềm may đo",
         labelEn: "Bespoke Software",
-        href: "#bespoke",
+        href: "/services",
       },
       {
         labelVi: "AI & Web Systems",
         labelEn: "AI & Web Systems",
-        href: "#ecosystem",
+        href: "/#ecosystem",
       },
       {
         labelVi: "support@hdnodes.vn",
@@ -73,14 +71,19 @@ const FOOTER_COLUMNS: FooterColumn[] = [
     headingEn: "Company",
     links: [
       {
+        labelVi: "Về HDNodes",
+        labelEn: "About",
+        href: "/about",
+      },
+      {
         labelVi: "Dave Nguyen",
         labelEn: "Dave Nguyen",
-        href: "#founders",
+        href: "/about#founders",
       },
       {
         labelVi: "Kelvin Pham",
         labelEn: "Kelvin Pham",
-        href: "#founders",
+        href: "/about#founders",
       },
       {
         labelVi: "hdnodes.com",
@@ -155,8 +158,8 @@ export function CtaFooter() {
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-16 pb-10 grid grid-cols-1 lg:grid-cols-12 gap-10">
           {/* Left Summary & Primary Action */}
           <div className="lg:col-span-5 flex flex-col items-start">
-            <a
-              href="#"
+            <Link
+              href="/"
               aria-label="HDNodes Home"
               className="inline-flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8655c8] rounded-lg"
             >
@@ -171,7 +174,7 @@ export function CtaFooter() {
               <span className="text-[19.5px] font-extrabold tracking-[-0.04em] text-[#15171c] leading-none">
                 HDNodes
               </span>
-            </a>
+            </Link>
 
             <p className="mt-4 text-[14.5px] sm:text-[15px] leading-[1.55] font-semibold text-[#15171c] max-w-[390px]">
               {isVi

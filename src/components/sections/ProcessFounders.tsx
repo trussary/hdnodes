@@ -476,6 +476,13 @@ export function ProcessFounders() {
               }
               className="mt-4 max-w-[540px] mx-auto"
             />
+            <a
+              href="/about"
+              className="mt-4 inline-flex items-center gap-1 text-[14px] font-semibold text-[#5c2e92] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8655c8] rounded-xs"
+            >
+              {isVi ? "Về HDNodes và hai nhà sáng lập" : "About HDNodes and its founders"}
+              <span aria-hidden="true">→</span>
+            </a>
           </div>
 
           {/* Two Side-by-Side Signature Founder Cards */}

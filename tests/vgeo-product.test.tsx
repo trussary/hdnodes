@@ -49,9 +49,11 @@ describe("VGEO as HDNodes product #2", () => {
     const ctaLink = within(card).getByRole("link", { name: new RegExp(`^${cta}$`) });
     expect(ctaLink.getAttribute("href")).toBe(href);
     expect(ctaLink.getAttribute("target")).toBeNull();
+    // Every link leaves for VGEO itself, except the one to the on-site /vgeo page (D-161)
     for (const link of within(card).getAllByRole("link")) {
-      expect(link.getAttribute("href")).toBe(href);
+      expect([href, "/vgeo"]).toContain(link.getAttribute("href"));
     }
+    expect(within(card).getByRole("link", { name: locale === "vi" ? "Tìm hiểu VGEO" : "About VGEO" }).getAttribute("href")).toBe("/vgeo");
 
     // Lab pipeline lists VGEO right after Brio Class
     const pipeline = screen.getByRole("group", { name: "HDNodes product pipeline" });
@@ -74,8 +76,8 @@ describe("VGEO as HDNodes product #2", () => {
   });
 
   it.each([
-    ["vi", "https://vgeo.hdnodes.vn/vi", "Sở hữu Brio Class và VGEO."],
-    ["en", "https://vgeo.hdnodes.com/en", "Creator of Brio Class and VGEO."],
+    ["vi", "/vgeo", "Sở hữu Brio Class và VGEO."],
+    ["en", "/vgeo", "Creator of Brio Class and VGEO."],
   ] as const)("lists VGEO after Brio Class in the footer Products column (%s)", (locale, href, tagline) => {
     const { container } = render(
       <SiteProvider initialLocale={locale}>

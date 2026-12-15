@@ -230,7 +230,7 @@ describe("Track T4 · DeviceSatellites, ProcessFounders & CtaFooter", () => {
 
     // Verify critical external & domain links
     const brioLink = screen.getByRole("link", { name: /Brio Class/i });
-    expect(brioLink.getAttribute("href")).toBe("https://brioclass.com");
+    expect(brioLink.getAttribute("href")).toBe("/brio-class");
 
     const comLink = screen.getByRole("link", { name: /^hdnodes\.com$/i });
     expect(comLink.getAttribute("href")).toBe("https://hdnodes.com");
@@ -244,8 +244,9 @@ describe("Track T4 · DeviceSatellites, ProcessFounders & CtaFooter", () => {
     // Founder links in footer
     const daveLink = screen.getByRole("link", { name: /Dave Nguyen/i });
     const kelvinLink = screen.getByRole("link", { name: /Kelvin Pham/i });
-    expect(daveLink.getAttribute("href")).toBe("#founders");
-    expect(kelvinLink.getAttribute("href")).toBe("#founders");
+    expect(daveLink.getAttribute("href")).toBe("/about#founders");
+    expect(kelvinLink.getAttribute("href")).toBe("/about#founders");
+    expect(screen.getByRole("link", { name: /Về HDNodes/ }).getAttribute("href")).toBe("/about");
 
     // Giant edge-to-edge HDNodes wordmark
     expect(screen.getByTestId("footer-giant-wordmark").textContent).toBe("HDNodes");

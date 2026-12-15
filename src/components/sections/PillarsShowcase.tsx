@@ -163,12 +163,14 @@ export function PillarsShowcase() {
         ? "Không gian làm việc AI cho giáo viên IELTS, CEFR và TOEIC."
         : "Our owned AI workspace built for IELTS, CEFR, and TOEIC teachers.",
       visitAria: isVi ? "Mở Brio Class (brioclass.com)" : "Visit Brio Class (brioclass.com)",
+      more: isVi ? "Tìm hiểu Brio Class" : "About Brio Class",
     },
     vgeo: {
       ...VGEO_COPY[locale],
       href: vgeoHref(locale),
       visitAria: isVi ? "Dùng thử VGEO (vgeo.hdnodes.vn)" : "Try VGEO (vgeo.hdnodes.com)",
       rowsAria: isVi ? "Các bước kiểm tra VGEO" : "VGEO check steps",
+      more: isVi ? "Tìm hiểu VGEO" : "About VGEO",
     },
     card2: {
       header: isVi ? "Lộ trình sản phẩm" : "Product roadmap",
@@ -197,6 +199,7 @@ export function PillarsShowcase() {
       desc: isVi
         ? "May đo web, mobile và AI sát bài toán doanh nghiệp."
         : "Tailor-made web, mobile, and AI systems engineered directly with our founders.",
+      more: isVi ? "Xem dịch vụ may đo" : "See bespoke services",
     },
   };
 
@@ -333,6 +336,13 @@ export function PillarsShowcase() {
               <p className="mt-1.5 text-[14.5px] leading-[1.5] text-[#464b56] font-medium">
                 {copy.card1.desc}
               </p>
+              <a
+                href="/brio-class"
+                className="mt-2.5 inline-flex items-center gap-1 text-[13px] font-semibold text-[#5c2e92] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8655c8] rounded-xs"
+              >
+                {copy.card1.more}
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
             </div>
           </article>
 
@@ -429,6 +439,13 @@ export function PillarsShowcase() {
               <p className="mt-1 text-[12.5px] leading-[1.45] text-[#5f6571] font-medium">
                 {copy.vgeo.meta}
               </p>
+              <a
+                href="/vgeo"
+                className="mt-2.5 inline-flex items-center gap-1 text-[13px] font-semibold text-[#5c2e92] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8655c8] rounded-xs"
+              >
+                {copy.vgeo.more}
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
             </div>
           </article>
 
@@ -601,6 +618,13 @@ export function PillarsShowcase() {
               <p className="mt-1.5 text-[14.5px] leading-[1.5] text-[#464b56] font-medium">
                 {copy.card3.desc}
               </p>
+              <a
+                href="/services"
+                className="mt-2.5 inline-flex items-center gap-1 text-[13px] font-semibold text-[#5c2e92] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8655c8] rounded-xs"
+              >
+                {copy.card3.more}
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
             </div>
           </article>
         </div>
