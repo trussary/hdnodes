@@ -1,25 +1,18 @@
 import type { MetadataRoute } from "next";
-import { headers } from "next/headers";
-import { resolveLocaleFromHost } from "@/lib/locale";
+import { CONTENT_PAGES } from "@/lib/pages";
+import { pageUrl, requestLocale } from "@/lib/site";
 
+/** Each host lists only its own URLs; the other host's same path is the hreflang alternate. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const hdrs = await headers();
-  const host = hdrs.get("x-forwarded-host") ?? hdrs.get("host");
-  const isVi = resolveLocaleFromHost(host) === "vi";
-  const siteUrl = isVi ? "https://hdnodes.vn" : "https://hdnodes.com";
+  const locale = await requestLocale();
+  const lastModified = new Date();
+  const entry = (path: string, priority: number): MetadataRoute.Sitemap[number] => ({
+    url: pageUrl(locale, path),
+    lastModified,
+    changeFrequency: path === "/" ? "weekly" : "monthly",
+    priority,
+    alternates: { languages: { "en-US": pageUrl("en", path), "vi-VN": pageUrl("vi", path) } },
+  });
 
-  return [
-    {
-      url: siteUrl,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 1,
-      alternates: {
-        languages: {
-          "en-US": "https://hdnodes.com",
-          "vi-VN": "https://hdnodes.vn",
-        },
-      },
-    },
-  ];
+  return [entry("/", 1), ...CONTENT_PAGES.map((p) => entry(p.path, 0.8))];
 }

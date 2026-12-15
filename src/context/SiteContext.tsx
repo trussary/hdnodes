@@ -23,9 +23,12 @@ const SiteContext = createContext<SiteContextValue | null>(null);
 export function SiteProvider({
   children,
   initialLocale = "vi",
+  lockLocale = false,
 }: {
   children: React.ReactNode;
   initialLocale?: Locale;
+  /** Content pages: the host decides the language; ignore ?lang and the saved choice. */
+  lockLocale?: boolean;
 }) {
   const [locale, setLocaleState] = useState<Locale>(initialLocale);
   const [heroFocus, setHeroFocus] = useState<"all" | "bespoke">("all");
@@ -34,6 +37,10 @@ export function SiteProvider({
 
   useEffect(() => {
     if (typeof window === "undefined") return;
+    if (lockLocale) {
+      document.documentElement.lang = initialLocale;
+      return;
+    }
     const params = new URLSearchParams(window.location.search);
     const queryLang = params.get("lang");
     if (queryLang === "vi" || queryLang === "en") {
@@ -61,7 +68,7 @@ export function SiteProvider({
       return;
     }
     document.documentElement.lang = initialLocale;
-  }, [initialLocale]);
+  }, [initialLocale, lockLocale]);
 
   const setLocale = useCallback((next: Locale) => {
     setLocaleState(next);

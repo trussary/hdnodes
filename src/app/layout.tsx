@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
 import { manrope } from "./fonts";
 import { resolveLocaleFromHost } from "@/lib/locale";
+import { ORG_ID } from "@/lib/site";
 import "./globals.css";
 
 export const viewport: Viewport = {
@@ -139,7 +140,7 @@ export default async function RootLayout({
     "@graph": [
       {
         "@type": "Organization",
-        "@id": "https://hdnodes.com/#organization",
+        "@id": ORG_ID,
         name: "HDNodes",
         url: siteUrl,
         logo: {
@@ -196,7 +197,7 @@ export default async function RootLayout({
         name: "HDNodes",
         inLanguage: isVi ? "vi-VN" : "en-US",
         publisher: {
-          "@id": "https://hdnodes.com/#organization",
+          "@id": ORG_ID,
         },
       },
     ],
