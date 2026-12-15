@@ -8,8 +8,10 @@ import {
   Cpu,
   Globe,
   Layers,
+  MessageSquareText,
   Sparkles,
 } from "lucide-react";
+import { VGEO_COPY, vgeoHref } from "@/lib/vgeo";
 import { useSite, type Locale } from "@/context/SiteContext";
 import {
   BlurRevealHeading,
@@ -29,7 +31,9 @@ interface OutputNode {
   label: string;
   tone: GlossyTone;
   href?: string;
-  icon: "sparkles" | "layers" | "blocks" | "cpu" | "globe";
+  /** Internal HDNodes product links (VGEO) open in the same tab. */
+  sameTab?: boolean;
+  icon: "sparkles" | "layers" | "blocks" | "cpu" | "globe" | "message";
 }
 
 interface HubCopy {
@@ -69,10 +73,12 @@ const COPY: Record<Locale, HubCopy> = {
         icon: "sparkles",
       },
       {
-        id: "next-saas",
-        label: "Hệ sinh thái SaaS tiếp theo",
+        id: "vgeo",
+        label: VGEO_COPY.vi.hubLabel,
         tone: "magenta",
-        icon: "layers",
+        href: vgeoHref("vi"),
+        sameTab: true,
+        icon: "message",
       },
       {
         id: "bespoke-ops",
@@ -119,10 +125,12 @@ const COPY: Record<Locale, HubCopy> = {
         icon: "sparkles",
       },
       {
-        id: "next-saas",
-        label: "Upcoming Vertical SaaS Nodes",
+        id: "vgeo",
+        label: VGEO_COPY.en.hubLabel,
         tone: "magenta",
-        icon: "layers",
+        href: vgeoHref("en"),
+        sameTab: true,
+        icon: "message",
       },
       {
         id: "bespoke-ops",
@@ -158,6 +166,8 @@ function renderNodeIcon(kind: OutputNode["icon"]) {
       return <Cpu className="w-3.5 h-3.5 stroke-[2.3]" />;
     case "globe":
       return <Globe className="w-3.5 h-3.5 stroke-[2.3]" />;
+    case "message":
+      return <MessageSquareText className="w-3.5 h-3.5 stroke-[2.3]" />;
   }
 }
 
@@ -433,8 +443,9 @@ export function HubConvergence() {
                       {node.href ? (
                         <a
                           href={node.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
+                          {...(node.sameTab
+                            ? {}
+                            : { target: "_blank", rel: "noopener noreferrer" })}
                           className={cardClasses}
                         >
                           {content}

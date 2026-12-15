@@ -167,7 +167,7 @@ describe("Track T3 — DarkBentoGrid & HubConvergence", () => {
     // 5 output nodes including Brio Class external link
     const viOutputs = [
       "Brio Class — AI EdTech Platform",
-      "Hệ sinh thái SaaS tiếp theo",
+      "VGEO — Hiện diện trên ChatGPT & Gemini",
       "Phần mềm vận hành may đo",
       "Tự động hóa AI & Dữ liệu",
       "Web, Mobile & API đồng bộ",
@@ -180,6 +180,12 @@ describe("Track T3 — DarkBentoGrid & HubConvergence", () => {
       .getByText("Brio Class — AI EdTech Platform")
       .closest("a");
     expect(brioLink?.getAttribute("href")).toBe("https://brioclass.com");
+
+    const vgeoLink = screen
+      .getByText("VGEO — Hiện diện trên ChatGPT & Gemini")
+      .closest("a");
+    expect(vgeoLink?.getAttribute("href")).toBe("https://vgeo.hdnodes.com/vi");
+    expect(vgeoLink?.getAttribute("target")).toBeNull();
   });
 
   it("renders HubConvergence cleanly in English", () => {
@@ -210,7 +216,7 @@ describe("Track T3 — DarkBentoGrid & HubConvergence", () => {
 
     const enOutputs = [
       "Brio Class — AI EdTech Platform",
-      "Upcoming Vertical SaaS Nodes",
+      "VGEO — AI Recommendation Check",
       "Tailor-made Operational Software",
       "AI & Data Workflow Automation",
       "Unified Web, Mobile & APIs",

@@ -32,6 +32,13 @@ const FOOTER_COLUMNS: FooterColumn[] = [
         external: true,
       },
       {
+        labelVi: "VGEO",
+        labelEn: "VGEO",
+        href: "https://vgeo.hdnodes.com/en",
+        hrefVi: "https://vgeo.hdnodes.com/vi",
+        hrefEn: "https://vgeo.hdnodes.com/en",
+      },
+      {
         labelVi: "HDNodes Lab",
         labelEn: "HDNodes Lab",
         href: "#products",
@@ -168,8 +175,8 @@ export function CtaFooter() {
 
             <p className="mt-4 text-[14.5px] sm:text-[15px] leading-[1.55] font-semibold text-[#15171c] max-w-[390px]">
               {isVi
-                ? "HDNodes — Công ty sản phẩm công nghệ & phần mềm may đo. Sở hữu Brio Class."
-                : "HDNodes — Software product company & bespoke engineering studio. Creator of Brio Class."}
+                ? "HDNodes — Công ty sản phẩm công nghệ & phần mềm may đo. Sở hữu Brio Class và VGEO."
+                : "HDNodes — Software product company & bespoke engineering studio. Creator of Brio Class and VGEO."}
             </p>
 
             <p className="mt-1.5 text-[13px] font-medium text-[#5f6571]">

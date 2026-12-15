@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "HDNodes — Software Product Studio & Bespoke Engineering",
     short_name: "HDNodes",
     description:
-      "Software product studio & bespoke engineering company. Creator of Brio Class.",
+      "Software product studio & bespoke engineering company. Creator of Brio Class and VGEO.",
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",

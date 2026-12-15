@@ -42,7 +42,7 @@ describe("Track T1 · NavbarHero & InquiryModal", () => {
     vi.restoreAllMocks();
   });
 
-  it("renders default Vietnamese hero, capabilities, and 6-item ecosystem strip", () => {
+  it("renders default Vietnamese hero, capabilities, and 7-item ecosystem strip", () => {
     renderHeroWithModal();
 
     // Brand logo & Vietnamese navigation
@@ -64,25 +64,29 @@ describe("Track T1 · NavbarHero & InquiryModal", () => {
     expect(h1.textContent).toContain("Xây sản phẩm riêng.");
     expect(h1.textContent).toContain("May đo phần mềm chuẩn.");
     expect(
-      screen.getByLabelText("Từ hệ sinh thái Brio Class đến phần mềm thiết kế riêng cho doanh nghiệp.")
+      screen.getByLabelText("Từ Brio Class, VGEO đến phần mềm thiết kế riêng cho doanh nghiệp.")
     ).toBeTruthy();
 
     // CTAs
     expect(screen.getByRole("button", { name: "Liên hệ ngay" })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Hợp tác cùng HDNodes" })).toBeTruthy();
 
-    // 4 inline capabilities
+    // 5 inline capabilities (Brio Class, then VGEO)
     expect(screen.getByText("Brio Class")).toBeTruthy();
+    expect(screen.getByText("VGEO")).toBeTruthy();
     expect(screen.getByText("Product Lab")).toBeTruthy();
     expect(screen.getByText("Web & Mobile")).toBeTruthy();
     expect(screen.getByText("AI & Ops")).toBeTruthy();
 
-    // 6-item ecosystem & domain strip
+    // 7-item ecosystem & domain strip
     expect(screen.getByText("hdnodes.com")).toBeTruthy();
     expect(screen.getByText("hdnodes.vn")).toBeTruthy();
     const brioLink = screen.getByRole("link", { name: /brioclass\.com/i });
     expect(brioLink.getAttribute("href")).toBe("https://brioclass.com");
     expect(brioLink.getAttribute("target")).toBe("_blank");
+    const vgeoLink = screen.getByRole("link", { name: /vgeo\.hdnodes\.com/i });
+    expect(vgeoLink.getAttribute("href")).toBe("https://vgeo.hdnodes.com/vi");
+    expect(vgeoLink.getAttribute("target")).toBeNull();
     expect(screen.getByText("Next.js & React")).toBeTruthy();
     expect(screen.getByText("Python & AI")).toBeTruthy();
     expect(screen.getByText("Cloud Native")).toBeTruthy();
@@ -103,7 +107,7 @@ describe("Track T1 · NavbarHero & InquiryModal", () => {
     expect(h1.textContent).toContain("Bespoke systems, built right.");
     expect(
       screen.getByLabelText(
-        "Home of Brio Class, upcoming SaaS products, and tailor-made enterprise software."
+        "Home of Brio Class, VGEO, and tailor-made enterprise software."
       )
     ).toBeTruthy();
     expect(screen.getByRole("button", { name: "Start a project" })).toBeTruthy();

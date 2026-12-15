@@ -7,10 +7,15 @@ import {
   ArrowUpRight,
   BookOpen,
   Check,
+  ListChecks,
+  MessageSquareText,
+  Users,
   LineChart,
   Sparkles,
 } from "lucide-react";
 import { useSite } from "@/context/SiteContext";
+import { VgeoMark } from "@/components/brand/VgeoMark";
+import { VGEO_COPY, VGEO_DOMAIN, vgeoHref } from "@/lib/vgeo";
 import {
   BlurRevealHeading,
   GlossyIcon,
@@ -51,6 +56,44 @@ const BRIO_ROWS: BrioFeatureRow[] = [
   },
 ];
 
+interface VgeoFeatureRow {
+  id: string;
+  title: { vi: string; en: string };
+  tag: { vi: string; en: string };
+  tone: GlossyTone;
+  icon: "ask" | "rivals" | "fix";
+}
+
+const VGEO_ROWS: VgeoFeatureRow[] = [
+  {
+    id: "recommended",
+    title: { vi: "ChatGPT & Gemini", en: "ChatGPT & Gemini" },
+    tag: { vi: "Có gợi ý bạn không?", en: "Do they recommend you?" },
+    tone: "violet",
+    icon: "ask",
+  },
+  {
+    id: "instead",
+    title: { vi: "Ai được gợi ý thay bạn", en: "Who they pick instead" },
+    tag: { vi: "Đối thủ đang được nhắc", en: "Competitors named by AI" },
+    tone: "gold",
+    icon: "rivals",
+  },
+  {
+    id: "fix",
+    title: { vi: "Việc cần làm", en: "What to fix" },
+    tag: { vi: "Để được nhắc đến", en: "To get recommended" },
+    tone: "violet",
+    icon: "fix",
+  },
+];
+
+function VgeoRowIcon({ kind }: { kind: VgeoFeatureRow["icon"] }) {
+  if (kind === "ask") return <MessageSquareText className="w-3.5 h-3.5 stroke-[2.3]" />;
+  if (kind === "rivals") return <Users className="w-3.5 h-3.5 stroke-[2.3]" />;
+  return <ListChecks className="w-3.5 h-3.5 stroke-[2.3]" />;
+}
+
 interface LabNodeRow {
   id: string;
   label: string;
@@ -63,6 +106,12 @@ const LAB_PIPELINE: LabNodeRow[] = [
     id: "brio",
     label: "Brio Class",
     badge: { vi: "Live", en: "Live" },
+    kind: "check",
+  },
+  {
+    id: "vgeo",
+    label: "VGEO",
+    badge: { vi: "Thí điểm", en: "Pilot" },
     kind: "check",
   },
   {
@@ -94,6 +143,7 @@ function BrioRowIcon({ kind }: { kind: BrioFeatureRow["icon"] }) {
 export function PillarsShowcase() {
   const { locale, heroFocus, openInquiry } = useSite();
   const [activeBrioRow, setActiveBrioRow] = useState<string>("ielts-cefr");
+  const [activeVgeoRow, setActiveVgeoRow] = useState<string>("recommended");
   const [activeLabNode, setActiveLabNode] = useState<string>("brio");
   const [labConfirmed, setLabConfirmed] = useState<boolean>(false);
 
@@ -114,9 +164,15 @@ export function PillarsShowcase() {
         : "Our owned AI workspace built for IELTS, CEFR, and TOEIC teachers.",
       visitAria: isVi ? "Mở Brio Class (brioclass.com)" : "Visit Brio Class (brioclass.com)",
     },
+    vgeo: {
+      ...VGEO_COPY[locale],
+      href: vgeoHref(locale),
+      visitAria: isVi ? "Dùng thử VGEO (vgeo.hdnodes.com)" : "Try VGEO (vgeo.hdnodes.com)",
+      rowsAria: isVi ? "Các bước kiểm tra VGEO" : "VGEO check steps",
+    },
     card2: {
       header: isVi ? "Lộ trình sản phẩm" : "Product roadmap",
-      count: "4 nodes",
+      count: "5 nodes",
       pillBtn: "HDNodes Lab",
       pillConfirmed: isVi ? "Đã xác nhận" : "Stage ready",
       title: isVi ? "Hệ sản phẩm tiếp nối" : "Multi-Product Lab",
@@ -173,8 +229,8 @@ export function PillarsShowcase() {
           />
         </div>
 
-        {/* 3-Column Interactive Showcase Grid */}
-        <div className="mt-12 sm:mt-16 grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {/* 2×2 Interactive Showcase Grid: products (Brio Class, VGEO) first, then Lab + Bespoke */}
+        <div className="mt-12 sm:mt-16 grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* CARD 1: Brio Class (Owned Flagship Product) */}
           <article className="hdn-card-soft rounded-[26px] p-6 sm:p-7 border border-[#15171c]/[0.06] flex flex-col justify-between transition-shadow duration-300 hover:shadow-[0_24px_48px_-20px_rgba(92,46,146,0.14)]">
             <div className="min-h-[250px] rounded-[20px] bg-[#f3f1f9]/75 border border-[#5c2e92]/[0.07] p-3 sm:p-3.5 flex flex-col justify-center">
@@ -280,6 +336,102 @@ export function PillarsShowcase() {
             </div>
           </article>
 
+          {/* CARD 1b: VGEO (Owned Product #2, Pilot) */}
+          <article
+            data-testid="product-card-vgeo"
+            className="hdn-card-soft rounded-[26px] p-6 sm:p-7 border border-[#15171c]/[0.06] flex flex-col justify-between transition-shadow duration-300 hover:shadow-[0_24px_48px_-20px_rgba(92,46,146,0.14)]"
+          >
+            <div className="min-h-[250px] rounded-[20px] bg-[#f3f1f9]/75 border border-[#5c2e92]/[0.07] p-3 sm:p-3.5 flex flex-col justify-center">
+              <div className="hdn-widget-float rounded-[18px] p-3.5 sm:p-4">
+                <div className="flex items-center justify-between gap-2.5 pb-3 border-b border-[#15171c]/[0.06]">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="w-10 h-10 rounded-full bg-gradient-to-b from-[#ffffff] to-[#f4f1fa] border border-[#5c2e92]/15 flex items-center justify-center shrink-0 shadow-[inset_0_1px_0_#ffffff]">
+                      <VgeoMark className="w-[24px] h-[24px]" title="VGEO logo" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="font-bold text-[14.5px] tracking-[-0.02em] text-[#15171c] leading-snug">
+                          VGEO
+                        </span>
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#fff8e1] border border-[#b98500]/20 text-[#7a5600] text-[10px] font-bold tracking-[0.04em] uppercase whitespace-nowrap">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#ffc10f]" />
+                          {copy.vgeo.status}
+                        </span>
+                      </div>
+                      <a
+                        href={copy.vgeo.href}
+                        aria-label={copy.vgeo.visitAria}
+                        className="inline-flex items-center gap-0.5 text-[12px] font-semibold text-[#5c2e92] hover:text-[#2c225f] transition-colors"
+                      >
+                        <span>{VGEO_DOMAIN}</span>
+                        <ArrowUpRight className="w-3 h-3 stroke-[2.4]" />
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mt-2.5 space-y-1.5" role="group" aria-label={copy.vgeo.rowsAria}>
+                  {VGEO_ROWS.map((row) => {
+                    const isSelected = activeVgeoRow === row.id;
+                    return (
+                      <button
+                        key={row.id}
+                        type="button"
+                        aria-pressed={isSelected}
+                        onClick={() => setActiveVgeoRow(row.id)}
+                        className={`w-full flex items-center justify-between gap-2.5 px-2.5 py-2 rounded-[13px] text-left transition-all duration-200 cursor-pointer ${
+                          isSelected
+                            ? "bg-[#f4effc] ring-1 ring-[#5c2e92]/20 shadow-[0_2px_8px_rgba(92,46,146,0.08)]"
+                            : "bg-[#faf9fc] hover:bg-[#f5f3fa]"
+                        }`}
+                      >
+                        <span className="flex items-center gap-2.5 min-w-0">
+                          <GlossyIcon tone={row.tone} size="sm" className="!rounded-full">
+                            <VgeoRowIcon kind={row.icon} />
+                          </GlossyIcon>
+                          <span className="min-w-0">
+                            <span className="block text-[13px] font-bold tracking-[-0.015em] text-[#15171c] leading-snug">
+                              {isVi ? row.title.vi : row.title.en}
+                            </span>
+                            <span className="block text-[11px] font-medium text-[#5f6571] leading-snug">
+                              {isVi ? row.tag.vi : row.tag.en}
+                            </span>
+                          </span>
+                        </span>
+                        <span
+                          className={`w-7 h-7 rounded-full bg-[#15171c] text-white shrink-0 inline-flex items-center justify-center shadow-[0_3px_8px_rgba(21,23,28,0.24)] transition-transform duration-200 ${
+                            isSelected ? "translate-x-0.5 bg-[#5c2e92]" : ""
+                          }`}
+                        >
+                          <ArrowRight className="w-3.5 h-3.5 stroke-[2.3]" />
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-6">
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <h3 className="text-[20px] font-bold tracking-[-0.03em] text-[#15171c]">VGEO</h3>
+                <a
+                  href={copy.vgeo.href}
+                  className="text-[12.5px] font-semibold text-[#5c2e92] hover:underline inline-flex items-center gap-0.5"
+                >
+                  {copy.vgeo.cta}
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+              </div>
+              <p className="mt-1.5 text-[14.5px] leading-[1.5] text-[#464b56] font-medium">
+                {copy.vgeo.short}
+              </p>
+              <p className="mt-1 text-[12.5px] leading-[1.45] text-[#5f6571] font-medium">
+                {copy.vgeo.meta}
+              </p>
+            </div>
+          </article>
+
           {/* CARD 2: Hệ sản phẩm tiếp nối / Multi-Product Lab */}
           <article className="hdn-card-soft rounded-[26px] p-6 sm:p-7 border border-[#15171c]/[0.06] flex flex-col justify-between transition-shadow duration-300 hover:shadow-[0_24px_48px_-20px_rgba(92,46,146,0.14)]">
             <div className="min-h-[250px] rounded-[20px] bg-[#f3f1f9]/75 border border-[#5c2e92]/[0.07] p-3 sm:p-3.5 flex flex-col justify-between gap-2.5">
@@ -310,6 +462,7 @@ export function PillarsShowcase() {
                   {LAB_PIPELINE.map((node) => {
                     const active = activeLabNode === node.id;
                     const isLive = node.id === "brio";
+                    const isPilot = node.id === "vgeo";
                     return (
                       <button
                         key={node.id}
@@ -345,6 +498,8 @@ export function PillarsShowcase() {
                           className={`text-[10.5px] font-semibold px-2 py-0.5 rounded-full shrink-0 tabular-nums ${
                             isLive
                               ? "bg-[#eafaf1] text-[#146c40]"
+                              : isPilot
+                              ? "bg-[#fff8e1] text-[#7a5600]"
                               : "bg-[#f4f2f8] text-[#5f6571]"
                           }`}
                         >

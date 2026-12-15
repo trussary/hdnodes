@@ -18,8 +18,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const siteUrl = isVi ? "https://hdnodes.vn" : "https://hdnodes.com";
   const ogImagePath = "/brand/og-image.jpg";
   const ogAlt = isVi
-    ? "HDNodes — Studio Sản Phẩm Công Nghệ & Phần Mềm May Đo (Sở hữu Brio Class)"
-    : "HDNodes — Software Product Studio & Bespoke Engineering (Creator of Brio Class)";
+    ? "HDNodes — Studio Sản Phẩm Công Nghệ & Phần Mềm May Đo (Sở hữu Brio Class & VGEO)"
+    : "HDNodes — Software Product Studio & Bespoke Engineering (Creator of Brio Class & VGEO)";
 
   return {
     metadataBase: new URL(siteUrl),
@@ -28,13 +28,14 @@ export async function generateMetadata(): Promise<Metadata> {
       ? "HDNodes — Studio Sản Phẩm Công Nghệ & Phần Mềm May Đo"
       : "HDNodes — Software Product Studio & Bespoke Engineering",
     description: isVi
-      ? "HDNodes (hdnodes.vn · hdnodes.com) sở hữu Brio Class, phát triển hệ sinh thái sản phẩm công nghệ và may đo phần mềm chuyên sâu theo yêu cầu. Đồng sáng lập bởi Dave Nguyen & Kelvin Pham."
-      : "HDNodes (hdnodes.com · hdnodes.vn) builds proprietary software products including Brio Class and delivers bespoke enterprise engineering. Founded by Dave Nguyen & Kelvin Pham.",
+      ? "HDNodes (hdnodes.vn · hdnodes.com) sở hữu Brio Class và VGEO, phát triển hệ sinh thái sản phẩm công nghệ và may đo phần mềm chuyên sâu theo yêu cầu. Đồng sáng lập bởi Dave Nguyen & Kelvin Pham."
+      : "HDNodes (hdnodes.com · hdnodes.vn) builds proprietary software products including Brio Class and VGEO and delivers bespoke enterprise engineering. Founded by Dave Nguyen & Kelvin Pham.",
     keywords: isVi
       ? [
           "HDNodes",
           "hdnodes.vn",
           "Brio Class",
+          "VGEO",
           "phần mềm may đo",
           "gia công phần mềm theo yêu cầu",
           "studio sản phẩm công nghệ",
@@ -48,6 +49,7 @@ export async function generateMetadata(): Promise<Metadata> {
           "HDNodes",
           "hdnodes.com",
           "Brio Class",
+          "VGEO",
           "software product studio",
           "bespoke software engineering",
           "custom enterprise software",
@@ -89,8 +91,8 @@ export async function generateMetadata(): Promise<Metadata> {
         ? "HDNodes — Xây Sản Phẩm Riêng & May Đo Phần Mềm Chuẩn"
         : "HDNodes — Own Software Products & Bespoke Systems",
       description: isVi
-        ? "Đơn vị sở hữu Brio Class và phát triển phần mềm may đo chuyên sâu cho doanh nghiệp. Đồng sáng lập bởi Dave Nguyen & Kelvin Pham."
-        : "Creator of Brio Class & bespoke software engineering studio. Founded by Dave Nguyen & Kelvin Pham.",
+        ? "Đơn vị sở hữu Brio Class, VGEO và phát triển phần mềm may đo chuyên sâu cho doanh nghiệp. Đồng sáng lập bởi Dave Nguyen & Kelvin Pham."
+        : "Creator of Brio Class, VGEO & bespoke software engineering studio. Founded by Dave Nguyen & Kelvin Pham.",
       url: siteUrl,
       images: [
         {
@@ -108,8 +110,8 @@ export async function generateMetadata(): Promise<Metadata> {
         ? "HDNodes — Studio Sản Phẩm Công Nghệ & Phần Mềm May Đo"
         : "HDNodes — Software Product Studio & Bespoke Engineering",
       description: isVi
-        ? "Sở hữu Brio Class và may đo phần mềm chuyên sâu cho doanh nghiệp. Đồng sáng lập bởi Dave Nguyen & Kelvin Pham."
-        : "Home of Brio Class and tailor-made enterprise software. Founded by Dave Nguyen & Kelvin Pham.",
+        ? "Sở hữu Brio Class, VGEO và may đo phần mềm chuyên sâu cho doanh nghiệp. Đồng sáng lập bởi Dave Nguyen & Kelvin Pham."
+        : "Home of Brio Class, VGEO and tailor-made enterprise software. Founded by Dave Nguyen & Kelvin Pham.",
       images: [
         {
           url: ogImagePath,
@@ -162,17 +164,30 @@ export default async function RootLayout({
             availableLanguage: ["Vietnamese"],
           },
         ],
-        sameAs: ["https://hdnodes.com", "https://hdnodes.vn", "https://brioclass.com"],
+        sameAs: ["https://hdnodes.com", "https://hdnodes.vn", "https://brioclass.com", "https://vgeo.hdnodes.com"],
         founders: [
           { "@type": "Person", name: "Dave Nguyen" },
           { "@type": "Person", name: "Kelvin Pham" },
         ],
-        owns: {
-          "@type": "SoftwareApplication",
-          name: "Brio Class",
-          url: "https://brioclass.com",
-          applicationCategory: "EducationalApplication",
-        },
+        owns: [
+          {
+            "@type": "SoftwareApplication",
+            name: "Brio Class",
+            url: "https://brioclass.com",
+            applicationCategory: "EducationalApplication",
+          },
+          {
+            "@type": "SoftwareApplication",
+            name: "VGEO",
+            url: isVi ? "https://vgeo.hdnodes.com/vi" : "https://vgeo.hdnodes.com/en",
+            applicationCategory: "BusinessApplication",
+            operatingSystem: "Web",
+            inLanguage: ["vi", "en"],
+            description: isVi
+              ? "Kiểm tra doanh nghiệp của bạn có được ChatGPT và Gemini gợi ý hay không, ai đang được gợi ý thay bạn, và cần làm gì để được nhắc đến."
+              : "See whether ChatGPT and Gemini recommend your business, who they recommend instead, and what to fix.",
+          },
+        ],
       },
       {
         "@type": "WebSite",

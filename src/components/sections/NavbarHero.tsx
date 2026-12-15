@@ -8,10 +8,13 @@ import {
   Globe2,
   Layers,
   Menu,
+  MessageSquareText,
   Sparkles,
   X,
 } from "lucide-react";
 import { useSite } from "@/context/SiteContext";
+import { VgeoMark } from "@/components/brand/VgeoMark";
+import { VGEO_DOMAIN, vgeoHref } from "@/lib/vgeo";
 import {
   BlurRevealHeading,
   GlossyIcon,
@@ -36,6 +39,7 @@ const CAPABILITIES: {
   Icon: React.ComponentType<{ className?: string }>;
 }[] = [
   { id: "brio", label: "Brio Class", tone: "gold", pillar: "product", Icon: Sparkles },
+  { id: "vgeo", label: "VGEO", tone: "violet", pillar: "product", Icon: MessageSquareText },
   { id: "lab", label: "Product Lab", tone: "violet", pillar: "product", Icon: Layers },
   { id: "web", label: "Web & Mobile", tone: "blue", pillar: "bespoke", Icon: Globe2 },
   { id: "ai", label: "AI & Ops", tone: "jade", pillar: "bespoke", Icon: Cpu },
@@ -119,10 +123,10 @@ export function NavbarHero() {
   const leadText = isVi
     ? isBespoke
       ? "Thiết kế và lập trình hệ thống riêng trực tiếp cùng hai nhà sáng lập."
-      : "Từ hệ sinh thái Brio Class đến phần mềm thiết kế riêng cho doanh nghiệp."
+      : "Từ Brio Class, VGEO đến phần mềm thiết kế riêng cho doanh nghiệp."
     : isBespoke
     ? "Tailor-made web, mobile, and AI systems engineered directly with our founders."
-    : "Home of Brio Class, upcoming SaaS products, and tailor-made enterprise software.";
+    : "Home of Brio Class, VGEO, and tailor-made enterprise software.";
 
   const switchCaption = isVi
     ? isBespoke
@@ -390,7 +394,7 @@ export function NavbarHero() {
           />
         </div>
 
-        {/* 4 Staggered Inline Capability Items (delay: i * 85ms) */}
+        {/* 5 Staggered Inline Capability Items (delay: i * 85ms) */}
         <div
           ref={capsRef}
           className="mt-9 sm:mt-11 flex flex-wrap items-center justify-center gap-x-4 gap-y-2.5 sm:gap-x-7"
@@ -425,12 +429,12 @@ export function NavbarHero() {
         </div>
       </div>
 
-      {/* Full-Width 1px Hairline Divider + 6-Item Ecosystem & Domain Strip */}
+      {/* Full-Width 1px Hairline Divider + 7-Item Ecosystem & Domain Strip */}
       <div className="relative z-10 w-full border-t border-[#e5e1eb]/80 bg-white">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6">
           <ul
             aria-label={isVi ? "Hệ sinh thái & Nền tảng công nghệ" : "Ecosystem & Technology Stack"}
-            className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-y-3.5 gap-x-4 items-center justify-items-center"
+            className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-y-3.5 gap-x-4 items-center justify-items-center"
           >
             <li className="inline-flex items-center gap-2 text-[13.5px] font-semibold tracking-[-0.02em] text-[#5f6571] hover:text-[#15171c] transition-colors select-none">
               <EcosystemGlyph kind="node" />
@@ -449,6 +453,17 @@ export function NavbarHero() {
               >
                 <EcosystemGlyph kind="brio" />
                 <span>brioclass.com</span>
+                <ArrowUpRight className="w-3.5 h-3.5 opacity-70 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+            </li>
+            <li>
+              <a
+                href={vgeoHref(locale)}
+                aria-label={isVi ? "Dùng thử VGEO (vgeo.hdnodes.com)" : "Try VGEO (vgeo.hdnodes.com)"}
+                className="group inline-flex items-center gap-1.5 text-[13.5px] font-semibold tracking-[-0.02em] text-[#5f6571] hover:text-[#5c2e92] transition-colors rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8655c8]"
+              >
+                <VgeoMark className="w-3.5 h-3.5 shrink-0" />
+                <span>{VGEO_DOMAIN}</span>
                 <ArrowUpRight className="w-3.5 h-3.5 opacity-70 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
             </li>
