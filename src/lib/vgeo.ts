@@ -4,12 +4,21 @@ import type { Locale } from "@/lib/locale";
  * VGEO — HDNodes product #2 (after Brio Class). Single source of truth for its URL and copy so every
  * section presents it identically. Facts only: free check, VI + EN, local service businesses in Vietnam, pilot.
  */
-export const VGEO_ORIGIN = "https://vgeo.hdnodes.com";
-export const VGEO_DOMAIN = "vgeo.hdnodes.com";
+/** One host per language (VGEO D-160): .com serves English, .vn serves Vietnamese. */
+export const VGEO_ORIGINS = {
+  en: "https://vgeo.hdnodes.com",
+  vi: "https://vgeo.hdnodes.vn",
+} as const satisfies Record<Locale, string>;
+export const VGEO_ORIGIN = VGEO_ORIGINS.en;
+
+/** Bare host shown to people, e.g. in aria labels. */
+export function vgeoDomain(locale: Locale): string {
+  return VGEO_ORIGINS[locale].replace("https://", "");
+}
 
 /** Locale-aware VGEO entry URL. Opened in the same tab (no target=_blank). */
 export function vgeoHref(locale: Locale): string {
-  return `${VGEO_ORIGIN}/${locale}`;
+  return `${VGEO_ORIGINS[locale]}/${locale}`;
 }
 
 export const VGEO_COPY = {

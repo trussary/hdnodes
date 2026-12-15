@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import { useSite } from "@/context/SiteContext";
 import { VgeoMark } from "@/components/brand/VgeoMark";
-import { VGEO_COPY, VGEO_DOMAIN, vgeoHref } from "@/lib/vgeo";
+import { VGEO_COPY, vgeoDomain, vgeoHref } from "@/lib/vgeo";
 import {
   BlurRevealHeading,
   GlossyIcon,
@@ -167,7 +167,7 @@ export function PillarsShowcase() {
     vgeo: {
       ...VGEO_COPY[locale],
       href: vgeoHref(locale),
-      visitAria: isVi ? "Dùng thử VGEO (vgeo.hdnodes.com)" : "Try VGEO (vgeo.hdnodes.com)",
+      visitAria: isVi ? "Dùng thử VGEO (vgeo.hdnodes.vn)" : "Try VGEO (vgeo.hdnodes.com)",
       rowsAria: isVi ? "Các bước kiểm tra VGEO" : "VGEO check steps",
     },
     card2: {
@@ -363,7 +363,7 @@ export function PillarsShowcase() {
                         aria-label={copy.vgeo.visitAria}
                         className="inline-flex items-center gap-0.5 text-[12px] font-semibold text-[#5c2e92] hover:text-[#2c225f] transition-colors"
                       >
-                        <span>{VGEO_DOMAIN}</span>
+                        <span>{vgeoDomain(locale)}</span>
                         <ArrowUpRight className="w-3 h-3 stroke-[2.4]" />
                       </a>
                     </div>

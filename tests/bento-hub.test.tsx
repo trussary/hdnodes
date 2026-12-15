@@ -184,7 +184,7 @@ describe("Track T3 — DarkBentoGrid & HubConvergence", () => {
     const vgeoLink = screen
       .getByText("VGEO — Hiện diện trên ChatGPT & Gemini")
       .closest("a");
-    expect(vgeoLink?.getAttribute("href")).toBe("https://vgeo.hdnodes.com/vi");
+    expect(vgeoLink?.getAttribute("href")).toBe("https://vgeo.hdnodes.vn/vi");
     expect(vgeoLink?.getAttribute("target")).toBeNull();
   });
 

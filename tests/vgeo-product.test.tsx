@@ -18,14 +18,14 @@ function renderPillars(locale: "vi" | "en") {
 
 describe("VGEO as HDNodes product #2", () => {
   it("builds locale-aware same-tab URLs", () => {
-    expect(vgeoHref("vi")).toBe("https://vgeo.hdnodes.com/vi");
+    expect(vgeoHref("vi")).toBe("https://vgeo.hdnodes.vn/vi");
     expect(vgeoHref("en")).toBe("https://vgeo.hdnodes.com/en");
     expect(VGEO_COPY.vi.cta).toBe("Dùng thử VGEO");
     expect(VGEO_COPY.en.cta).toBe("Try VGEO");
   });
 
   it.each([
-    ["vi", "https://vgeo.hdnodes.com/vi", "Dùng thử VGEO", "Thí điểm"],
+    ["vi", "https://vgeo.hdnodes.vn/vi", "Dùng thử VGEO", "Thí điểm"],
     ["en", "https://vgeo.hdnodes.com/en", "Try VGEO", "Pilot"],
   ] as const)("renders the VGEO card right after Brio Class (%s)", (locale, href, cta, status) => {
     const { container } = renderPillars(locale);
@@ -74,7 +74,7 @@ describe("VGEO as HDNodes product #2", () => {
   });
 
   it.each([
-    ["vi", "https://vgeo.hdnodes.com/vi", "Sở hữu Brio Class và VGEO."],
+    ["vi", "https://vgeo.hdnodes.vn/vi", "Sở hữu Brio Class và VGEO."],
     ["en", "https://vgeo.hdnodes.com/en", "Creator of Brio Class and VGEO."],
   ] as const)("lists VGEO after Brio Class in the footer Products column (%s)", (locale, href, tagline) => {
     const { container } = render(

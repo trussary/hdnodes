@@ -84,8 +84,8 @@ describe("Track T1 · NavbarHero & InquiryModal", () => {
     const brioLink = screen.getByRole("link", { name: /brioclass\.com/i });
     expect(brioLink.getAttribute("href")).toBe("https://brioclass.com");
     expect(brioLink.getAttribute("target")).toBe("_blank");
-    const vgeoLink = screen.getByRole("link", { name: /vgeo\.hdnodes\.com/i });
-    expect(vgeoLink.getAttribute("href")).toBe("https://vgeo.hdnodes.com/vi");
+    const vgeoLink = screen.getByRole("link", { name: /vgeo\.hdnodes\.vn/i });
+    expect(vgeoLink.getAttribute("href")).toBe("https://vgeo.hdnodes.vn/vi");
     expect(vgeoLink.getAttribute("target")).toBeNull();
     expect(screen.getByText("Next.js & React")).toBeTruthy();
     expect(screen.getByText("Python & AI")).toBeTruthy();

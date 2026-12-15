@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import { useSite } from "@/context/SiteContext";
 import { VgeoMark } from "@/components/brand/VgeoMark";
-import { VGEO_DOMAIN, vgeoHref } from "@/lib/vgeo";
+import { vgeoDomain, vgeoHref } from "@/lib/vgeo";
 import {
   BlurRevealHeading,
   GlossyIcon,
@@ -459,11 +459,11 @@ export function NavbarHero() {
             <li>
               <a
                 href={vgeoHref(locale)}
-                aria-label={isVi ? "Dùng thử VGEO (vgeo.hdnodes.com)" : "Try VGEO (vgeo.hdnodes.com)"}
+                aria-label={isVi ? "Dùng thử VGEO (vgeo.hdnodes.vn)" : "Try VGEO (vgeo.hdnodes.com)"}
                 className="group inline-flex items-center gap-1.5 text-[13.5px] font-semibold tracking-[-0.02em] text-[#5f6571] hover:text-[#5c2e92] transition-colors rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8655c8]"
               >
                 <VgeoMark className="w-3.5 h-3.5 shrink-0" />
-                <span>{VGEO_DOMAIN}</span>
+                <span>{vgeoDomain(locale)}</span>
                 <ArrowUpRight className="w-3.5 h-3.5 opacity-70 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
             </li>

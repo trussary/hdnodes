@@ -164,7 +164,7 @@ export default async function RootLayout({
             availableLanguage: ["Vietnamese"],
           },
         ],
-        sameAs: ["https://hdnodes.com", "https://hdnodes.vn", "https://brioclass.com", "https://vgeo.hdnodes.com"],
+        sameAs: ["https://hdnodes.com", "https://hdnodes.vn", "https://brioclass.com", "https://vgeo.hdnodes.com", "https://vgeo.hdnodes.vn"],
         founders: [
           { "@type": "Person", name: "Dave Nguyen" },
           { "@type": "Person", name: "Kelvin Pham" },
@@ -179,7 +179,7 @@ export default async function RootLayout({
           {
             "@type": "SoftwareApplication",
             name: "VGEO",
-            url: isVi ? "https://vgeo.hdnodes.com/vi" : "https://vgeo.hdnodes.com/en",
+            url: isVi ? "https://vgeo.hdnodes.vn/vi" : "https://vgeo.hdnodes.com/en",
             applicationCategory: "BusinessApplication",
             operatingSystem: "Web",
             inLanguage: ["vi", "en"],

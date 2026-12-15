@@ -35,7 +35,7 @@ const FOOTER_COLUMNS: FooterColumn[] = [
         labelVi: "VGEO",
         labelEn: "VGEO",
         href: "https://vgeo.hdnodes.com/en",
-        hrefVi: "https://vgeo.hdnodes.com/vi",
+        hrefVi: "https://vgeo.hdnodes.vn/vi",
         hrefEn: "https://vgeo.hdnodes.com/en",
       },
       {
